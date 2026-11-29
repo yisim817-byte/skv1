@@ -279,9 +279,9 @@ export const PAGE_SUMMARIES: Record<string, PageSummary> = {
   "amenities.html": {
     title: "청라 SK V1 부대시설 특화 요약",
     rows: [
-      ["옥상정원", "하늘 정원에서 휴식할 수 있는 입주사 편의시설 (배치도상 옥상정원 계획)"],
+      ["옥상정원", "하늘 정원에서 휴식할 수 있는 입주사 편의시설 (배치도상 옥상정원)"],
       ["테라스 정원·휴게공간", "테라스 정원, 휴게공간 등 입주사 편의시설"],
-      ["업무형 층 휴게공간", "지상 8층 휴게공간 계획 (횡단면도 기준)"],
+      ["업무형 층 휴게공간", "지상 8층 휴게공간 (횡단면도 기준)"],
     ],
     note: "출처: 분양 상담자료(2025-09) p10·p13·p14·p16. 시설 위치와 이용 범위는 현장에서 확인하시기 바랍니다.",
   },
@@ -570,7 +570,7 @@ export const PAGE_LASTMOD: Record<string, string> = {
   "floorplan.html": "2026-11-21",
   "finance.html": "2026-11-28",
   "benefit.html": "2026-11-14",
-  "amenities.html": "2026-11-21",
+  "amenities.html": "2026-11-29",
   "drive.html": "2026-11-21",
   "environment.html": "2026-11-05",
   "environment_02.html": "2026-11-21",

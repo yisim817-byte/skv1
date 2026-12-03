@@ -156,6 +156,22 @@ function Picture({
   );
 }
 
+function PlanLinks({ plans, title }: {
+  plans: ReadonlyArray<readonly [string, string, string]>;
+  title: string;
+}) {
+  return (
+    <details className="plan-originals">
+      <summary>{title} 원본 이미지 보기</summary>
+      <ul>
+        {plans.map(([label, image]) => (
+          <li key={image}><a href={pageImage(image)}>{label} 평면도</a></li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function FloorBoard() {
   const [index, setIndex] = useState(2);
   const current = FLOORS[index] ?? FLOORS[0];
@@ -176,6 +192,7 @@ function FloorBoard() {
         ))}
       </div>
       <Picture image={current[1]} mobile={current[2]} alt={`청라 SK V1 ${current[0]} 층 평면`} lazy={index !== 2} />
+      <PlanLinks plans={FLOORS} title="층별 평면도" />
     </div>
   );
 }
@@ -200,6 +217,7 @@ function UnitBoard() {
         ))}
       </div>
       <Picture image={current[1]} mobile={current[2]} alt={`청라 SK V1 라이브오피스 ${current[0]} 평면`} lazy={index !== 0} />
+      <PlanLinks plans={UNITS} title="라이브오피스 타입별 평면도" />
     </div>
   );
 }

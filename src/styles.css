@@ -1411,3 +1411,8 @@
   line-height: 1.75;
   color: #333;
 }
+
+.plan-originals { margin: 1rem 0; }
+.plan-originals summary { cursor: pointer; padding: .5rem 0; }
+.plan-originals ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: .5rem 0; list-style: none; }
+.plan-originals a { display: inline-block; padding: .35rem 0; text-decoration: underline; text-underline-offset: .2em; }

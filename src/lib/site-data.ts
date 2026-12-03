@@ -316,7 +316,8 @@ export function pageOgMeta(slug = "") {
 export const PAGE_TITLES: Record<string, string> = {
   "location.html": "청라 SK V1 주소·오시는길 | 서해구 파랑로 451",
   "drive.html": "청라 SK V1 드라이브인 | 제조물류 특화설계",
-  "unit.html": "청라 SK V1 라이브오피스 | 타입별 평면",
+  "unit.html": "청라 SK V1 라이브오피스 평면도 | A·B·C·D 타입",
+  "floor.html": "청라 SK V1 층별 평면도 | 지하 2층부터 지상 10층",
   "overview.html": "청라 SK V1 사업개요 | 지하2층~지상10층 646실",
 };
 
@@ -565,8 +566,8 @@ export const PAGE_LASTMOD: Record<string, string> = {
   "overview.html": "2026-11-21",
   "location.html": "2026-11-21",
   "office.html": "2026-11-28",
-  "unit.html": "2026-11-28",
-  "floor.html": "2026-11-28",
+  "unit.html": "2026-12-03",
+  "floor.html": "2026-12-03",
   "floorplan.html": "2026-11-21",
   "finance.html": "2026-11-28",
   "benefit.html": "2026-11-14",

@@ -8,10 +8,7 @@ export const SITE_ORIGIN = "https://www.skv1.site";
 
 export const NAVER_MAP = "https://naver.me/xE62XSik";
 export const KAKAO_MAP = "https://kko.kakao.com/mp9eCjxBEh";
-export const TERMS_URL =
-  "https://www.skview.co.kr:442/html/etc/?dp1=use_agreement&dp2=use_agreement";
-export const PRIVACY_URL =
-  "https://www.skview.co.kr:442/html/etc/?dp1=privacy&dp2=privacy";
+export const PRIVACY_URL = "https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.store/privacy";
 
 const img = (file: string) => `/skv1/assets/images/${file}`;
 // SEO_PUSH 2026-10-06 P1-5: same pixels re-encoded as WebP (q85~92, same dimensions); originals stay in public/.
@@ -319,6 +316,16 @@ export const PAGE_TITLES: Record<string, string> = {
   "unit.html": "청라 SK V1 라이브오피스 평면도 | A·B·C·D 타입",
   "floor.html": "청라 SK V1 층별 평면도 | 지하 2층부터 지상 10층",
   "overview.html": "청라 SK V1 사업개요 | 지하2층~지상10층 646실",
+  "office.html": "청라 SK V1 오피스 설계 | 8~9층 층고·발코니",
+  "managesystey.html": "청라 SK V1 건물 설비 | 보안·에너지·통신",
+  "amenities.html": "청라 SK V1 부대시설 | 옥상정원·8층 휴게공간·세미나실",
+  "finance.html": "청라 SK V1 취득세·재산세 감면 요건 | 금융·세제 안내",
+  "benefit.html": "청라 SK V1 기업 이전 | 법인세·취득세 확인 사항",
+  "environment.html": "청라 SK V1 입지환경 | 청라하늘대교·7호선 연장(예정)",
+  "environment_02.html": "청라 SK V1 주변 개발계획 | IHP·7호선 연장(예정)",
+  "place.html": "청라 SK V1 배치도 | 주출입구·차량 진출입구",
+  "regional.html": "청라 SK V1 광역 위치도 | 청라국제도시 IHP",
+  "floorplan.html": "청라 SK V1 횡단면도 | 층별 층고·천정고",
 };
 
 export const PAGE_DESCRIPTIONS: Record<string, string> = {
@@ -326,7 +333,7 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   "environment.html": "청라 SK V1 입지환경 — 청라하늘대교는 2026년 1월 5일 개통했습니다. 7호선 연장(예정·개통 시기 미정)과 주변 개발 여건을 참고 보도로 안내합니다.",
   "environment_02.html": "청라 SK V1 개발계획 — 청라하늘대교는 2026년 1월 5일 개통했습니다. 7호선 연장(예정·개통 시기 미정) 등 주변 계획은 관계기관 사정에 따라 바뀔 수 있습니다.",
   "regional.html": "청라 SK V1 광역 위치도 — 청라하늘대교는 영종과 청라를 잇고 2026년 1월 5일 개통했습니다. CG는 실제 거리와 다를 수 있습니다. 커넬웨이역은 예정입니다.",
-  "drive.html": "청라 SK V1 제조물류 특화 — 직선형 드라이브인 시스템과 도어투도어 시스템 등 제조·물류 특화설계를 CG와 현장 실사 사진으로 안내합니다. 현장에서 확인합니다.",
+  "drive.html": "청라 SK V1 드라이브인은 3번 회전으로 7층까지 올라가는 직선형 구조입니다. 제조형 공장 층고, 호실 출입문 크기, 지하 1층 구간별 층고를 안내합니다.",
   "office.html": "청라 SK V1 오피스업무 특화 — 전호실 발코니(지상2~9층 공장기준)와 라이브오피스 테라스 설계를 CG와 현장 실사 사진으로도 함께 안내합니다.",
   "managesystey.html": "청라 SK V1 시스템 특화 — 24시간 통합 감시 시스템과 에너지 절감 시스템, 첨단 정보통신 설계를 CG와 현장 실사 사진으로도 안내합니다.",
   "amenities.html": "청라 SK V1 부대시설 특화 — 옥상 하늘정원, 8층 휴게공간, 8층 테라스정원, 1층 세미나실 등 편의시설을 CG와 현장 실사로 안내합니다.",
@@ -334,8 +341,8 @@ export const PAGE_DESCRIPTIONS: Record<string, string> = {
   "floorplan.html": "청라 SK V1 횡단면도 — 공장(제조형)·공장(업무형)·라이브오피스·지원시설·분양창고, 지상·지하 주차장과 하역장이 층별로 표시된 CG입니다.",
   "floor.html": "청라 SK V1 층별안내 — 지하 2층부터 지상 10층까지 층별 평면을 안내합니다. 면적·호실은 홍보관에서 확인하시기 바랍니다. 면적은 ㎡ 단위입니다.",
   "unit.html": "청라 SK V1 라이브오피스 — A·B·C·D 타입별 라이브오피스 평면 이미지를 안내합니다. 실제와 차이가 있을 수 있으니 현장에서 확인하시기 바랍니다.",
-  "finance.html": "청라 SK V1 금융&세제 혜택 — 금융·세제 관련 안내입니다. 적용대상 및 추징사항 등 세부조건은 관계법령 및 관할 지자체에 확인하시기 바랍니다.",
-  "benefit.html": "청라 SK V1 이전 혜택 — 기업 이전 관련 혜택 안내입니다. 적용대상 및 추징사항 등 세부조건은 관계법령 및 관할 지자체에 확인하시기 바랍니다.",
+  "finance.html": "청라 SK V1을 최초 분양받아 직접 사용하는 중소기업의 취득세 35%·재산세 35% 경감 검토 요건과 적용 기한, 추징 주의사항을 안내합니다.",
+  "benefit.html": "청라 SK V1으로 회사를 옮길 때 법인세·소득세 감면을 받을 수 있는지, 취득세·재산세 경감은 어떤 요건으로 검토하는지 안내합니다.",
   "media.html": "청라 SK V1 언론보도 — 대한경제, 뉴스핌, 한경머니, 서울경제TV, AP신문, 파이낸셜뉴스의 청라 SK V1 기사 목록과 원문 링크입니다.",
   "tv.html": "청라 SK V1 홍보영상 — 청라 SK V1 홍보영상을 이 페이지에서 바로 시청합니다. 첫 화면에는 SK V1 간판이 보이는 건물 외관이 나옵니다.",
   "tv2.html": "청라 SK V1 유튜브영상 — 유튜브에 올라온 청라 SK V1 지식산업센터 영상을 모아서 안내합니다.",
@@ -368,12 +375,8 @@ export const SITE_JSON_LD = {
         "@type": "Organization",
         "@id": "https://www.humanekorea.co.kr/#organization",
         name: "휴메인코리아",
-        telephone: SITE_PHONE,
-        // R114 D2: K2·K3. 유튜브 @휴메인코리아청라는 K1 화면과 K2 푸터(표기는 @HUNMANEKOREA)에 없어 넣지 않음.
-        sameAs: [
-          "https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.store/",
-          "https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.site/",
-        ],
+        url: "https://www.humanekorea.co.kr/",
+        telephone: "+82-1833-3872",
       },
     },
     {
@@ -563,22 +566,22 @@ export const PAGE_MODIFIED_20261006 = new Set([
 // R59에서 PAGE_LASTMOD로 대체. 값은 운영 sitemap lastmod 그대로. 화면 자료 기준일 문구는 바꾸지 않는다.
 export const PAGE_LASTMOD: Record<string, string> = {
   "": "2026-11-21",
-  "overview.html": "2026-11-21",
-  "location.html": "2026-11-21",
-  "office.html": "2026-11-28",
-  "unit.html": "2026-12-03",
-  "floor.html": "2026-12-03",
-  "floorplan.html": "2026-11-21",
-  "finance.html": "2026-11-28",
-  "benefit.html": "2026-11-14",
-  "amenities.html": "2026-11-29",
-  "drive.html": "2026-11-21",
-  "environment.html": "2026-11-05",
-  "environment_02.html": "2026-11-21",
-  "managesystey.html": "2026-11-21",
-  "media.html": "2026-11-21",
-  "place.html": "2026-11-21",
-  "regional.html": "2026-11-21",
+  "overview.html": "2026-12-23",
+  "location.html": "2026-12-23",
+  "office.html": "2026-12-23",
+  "unit.html": "2026-12-23",
+  "floor.html": "2026-12-23",
+  "floorplan.html": "2026-12-23",
+  "finance.html": "2026-12-23",
+  "benefit.html": "2026-12-23",
+  "amenities.html": "2026-12-23",
+  "drive.html": "2026-12-23",
+  "environment.html": "2026-12-23",
+  "environment_02.html": "2026-12-23",
+  "managesystey.html": "2026-12-23",
+  "media.html": "2026-12-23",
+  "place.html": "2026-12-23",
+  "regional.html": "2026-12-23",
   "tv.html": "2026-11-21",
   "tv2.html": "2026-10-04",
 };

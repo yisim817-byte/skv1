@@ -108,6 +108,11 @@ export function SiteHeader({ tone }: { tone: "home" | "sub" }) {
               ) : null}
             </li>
           ))}
+          <li>
+            <a href="/register" onClick={() => setOpen(false)}>
+              관심고객 등록
+            </a>
+          </li>
         </ul>
       </div>
     </>

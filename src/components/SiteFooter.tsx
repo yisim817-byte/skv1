@@ -1,8 +1,20 @@
-import { PRIVACY_URL, TERMS_URL } from "@/lib/site-data";
+import { PRIVACY_URL } from "@/lib/site-data";
 import { Img } from "./Img";
 
-export function SiteFooter() {
+export function SiteFooter({ lead = true }: { lead?: boolean }) {
   return (
+    <>
+    {lead ? (
+      <section className="lead-band">
+        <div className="lead-band-inner">
+          <p>
+            <strong>통화가 어려우시면 연락처를 남겨 주세요</strong>
+            <span>담당자가 확인한 뒤 연락드립니다.</span>
+          </p>
+          <a href="/register">관심고객 등록</a>
+        </div>
+      </section>
+    ) : null}
     <footer className="site-footer">
       <div className="footer-inner">
         <p className="footer-desc">
@@ -38,19 +50,18 @@ export function SiteFooter() {
             있으며, 당사와는 무관합니다.
           </li>
         </ul>
+        <p className="footer-info">본 사이트는 SK 및 시행·시공사의 공식 홈페이지가 아닙니다.</p>
         <p className="footer-copy">© HUMANE KOREA</p>
         <p className="footer-info">
           상세 검토 자료: <a href="https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.store/">청라지식산업센터.store</a>
         </p>
         <div className="footer-btn-box">
-          <a href={TERMS_URL} target="_blank" rel="noreferrer">
-            이용약관
-          </a>
           <a href={PRIVACY_URL} target="_blank" rel="noreferrer">
             개인정보처리방침
           </a>
         </div>
       </div>
     </footer>
+    </>
   );
 }

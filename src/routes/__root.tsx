@@ -4,6 +4,13 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { SITE_DESCRIPTION, SITE_JSON_LD, SITE_TITLE } from "@/lib/site-data";
 import appCss from "../styles.css?url";
 
+// 방문 측정(GA4). 운영 주소에서만 켠다. 전화 버튼은 phone_click 으로 남긴다. 이름·연락처는 보내지 않는다.
+const GA4_ID = "G-XJQLMRP61W";
+const GA4_SNIPPET = `(function(){var h=location.hostname;if(h!=="www.skv1.site"&&h!=="skv1.site")return;
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","${GA4_ID}");
+var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}";document.head.appendChild(s);
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)gtag("event","phone_click",{page_path:location.pathname})},true)})();`;
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -35,6 +42,7 @@ export const Route = createRootRoute({
         type: "application/ld+json",
         children: JSON.stringify(SITE_JSON_LD),
       },
+      { children: GA4_SNIPPET },
       // 분양조건 팝업(3개 사이트 공용 단일 원장). 문구·수치·만료일은 public/popup/skv1-popup.js 의 CONFIG에서만 수정.
       // 청라지식산업센터.store / .site 는 https://www.skv1.site/popup/skv1-popup.js 를 그대로 불러간다.
       { src: "/popup/skv1-popup.js", defer: true },

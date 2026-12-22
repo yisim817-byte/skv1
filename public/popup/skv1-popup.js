@@ -4,7 +4,7 @@
  * 설정은 아래 CONFIG 한 곳에서만 수정한다.
  *  - 문구·수치를 바꾸면 CONFIG.version 도 바꾼다("오늘 하루 보지 않기" 기록 초기화).
  *  - CONFIG.expires = "YYYY-MM-DD" 이면 그날이 지나면 자동 비노출. 즉시 내리기: enabled = false.
- *  - 상담은 대표번호 전화만 사용한다.
+ *  - 상담은 대표번호 전화와 관심고객 등록 양식(public/lead/skv1-lead.js)을 쓴다.
  *  - 이 파일은 공개 파일이다. 공개 승인된 문구 외의 내부 조건·메모를 적지 않는다.
  */
 (function () {
@@ -12,7 +12,7 @@
 
   var CONFIG = {
     enabled: true,
-    version: "2026-10-07-v2",
+    version: "2026-12-23-v3",
     expires: null, // 예: "2026-12-31"
     delayMs: 3000,
     phoneDisplay: "1833-3872",
@@ -27,8 +27,9 @@
       { label: "분양가 일부 대여", value: "운영 중", size: "s", note: "심사 및 담보 조건에 따라 적용 · 상세 조건은 상담 시 안내", noteShort: "심사·담보 조건에 따라 적용 · 상담 시 안내" }
     ],
     notice: "조건은 호실·계약 시점·심사 결과에 따라 달라질 수 있으며 사전 고지 없이 변경될 수 있습니다. 지식산업센터는 관계 법령에 따른 입주 업종·자격 요건이 있습니다.",
-    desktopCaption: "상담은 대표번호 직접 전화로만 진행합니다",
+    desktopCaption: "통화가 어려우시면 관심고객 등록을 남겨 주세요",
     mobileCaption: "누르면 전화가 바로 연결됩니다",
+    leadLabel: "관심고객 등록",
     photo: "skv1-building.jpg", // 이 스크립트와 같은 폴더 기준
     photoAlt: "청라 SK V1 지식산업센터 건물 실사",
     reopenChip: true,
@@ -38,6 +39,18 @@
   if (typeof window === "undefined" || typeof document === "undefined") return;
   if (window.__skv1Popup) return;
   window.__skv1Popup = { version: CONFIG.version };
+
+  // 광고로 들어온 경로(utm)를 이번 방문 동안만 기억한다. 등록 양식이 읽는다.
+  try {
+    var q = new URLSearchParams(location.search), src = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { if (q.get(k)) src[k] = q.get(k).slice(0, 120); });
+    if (Object.keys(src).length) sessionStorage.setItem("skv1utm", JSON.stringify(src));
+  } catch (e) {}
+
+  // 등록 양식이 있는 화면에서는 팝업과 칩을 띄우지 않는다.
+  var ON_SITE = /\.site$/.test(location.hostname) && location.hostname.indexOf("xn--") !== -1;
+  var LEAD_URL = ON_SITE ? "/contact#register" : "/register";
+  if (location.pathname.replace(/\/$/, "") === (ON_SITE ? "/contact" : "/register")) return;
 
   var KEY_HIDE = "skv1popup:hideUntil:" + CONFIG.version;
   var KEY_CLOSED = "skv1popup:closed:" + CONFIG.version;
@@ -125,7 +138,7 @@
     ".card:focus{outline:none}",
     ".photo{display:block;width:100%;height:140px;object-fit:cover;object-position:50% 45%;background:#E6E9EC}",
     ".x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:22px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}",
-    ".x:focus-visible,.btn:focus-visible,.foot button:focus-visible,.chip:focus-visible{outline:3px solid #9A724E;outline-offset:2px}",
+    ".x:focus-visible,.btn:focus-visible,.btn2:focus-visible,.foot button:focus-visible,.chip:focus-visible{outline:3px solid #9A724E;outline-offset:2px}",
     ".body{padding:24px 28px 20px;display:flex;flex-direction:column;gap:18px}",
     ".head{display:flex;flex-direction:column;gap:6px}",
     ".eb{font-size:13px;font-weight:600;letter-spacing:.04em;color:#7A5A3C}",
@@ -142,6 +155,8 @@
     ".cta{display:flex;flex-direction:column;gap:8px}",
     ".btn{height:56px;border-radius:10px;background:#122333;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:700;font-family:inherit}",
     ".btn:hover{background:#0B1724}",
+    ".btn2{height:48px;border-radius:10px;border:1px solid #122333;color:#122333;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}",
+    ".btn2:hover{background:#F6F4F1}",
     ".cap{text-align:center;font-size:13px;color:#4A5560}",
     ".foot{display:flex;justify-content:space-between;align-items:center;padding:0 16px;height:48px;background:#F6F4F1;border-top:1px solid #E8E4DE}",
     ".foot button{height:44px;padding:0 12px;border:0;background:transparent;font-size:13px;color:#4A5560;cursor:pointer;font-family:inherit}",
@@ -155,7 +170,7 @@
     ".m .eb{font-size:12px}.m .tt{font-size:20px}.m .st{font-size:12px}",
     ".m .row{padding:11px 0;gap:12px}.m .ln{font-size:14px}.m .nt{font-size:12px;line-height:1.45}",
     ".m .v.xl{font-size:32px}.m .v.l{font-size:22px}.m .v.s{font-size:15px}",
-    ".m .btn{height:52px;font-size:16px}.m .cap{font-size:12px}",
+    ".m .btn{height:52px;font-size:16px}.m .cta{display:grid;grid-template-columns:1fr auto}.m .cta .cap{grid-column:1/-1}.m .btn{font-size:15px;gap:7px}.m .btn2{height:52px;font-size:14px;padding:0 12px}.m .cap{font-size:12px}",
     ".m .foot{background:#fff;border-top:0;padding:0 10px;height:44px}",
     ".chip{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147482999;height:48px;padding:0 20px;border:0;border-radius:24px;background:#122333;color:#fff;font-size:14px;font-weight:700;font-family:inherit;box-shadow:0 10px 28px rgba(10,18,28,.3);cursor:pointer}",
     "@keyframes fade{from{opacity:0}to{opacity:1}}",
@@ -205,6 +220,9 @@
     }, [icon(PHONE, mobile ? 18 : 20, "#FFFFFF"), h("span", { text: (mobile ? "상담신청 · " : "전화 상담 ") + CONFIG.phoneDisplay })]);
     call.addEventListener("click", function () { track("call"); });
 
+    var lead = h("a", { className: "btn2", href: LEAD_URL, text: CONFIG.leadLabel });
+    lead.addEventListener("click", function () { track("lead"); });
+
     var xBtn = h("button", { className: "x", type: "button", "aria-label": "닫기" }, [icon(CLOSE, 18, "#122333")]);
     xBtn.addEventListener("click", function () { close("close"); });
 
@@ -231,7 +249,7 @@
         ]),
         rows,
         h("p", { className: "ntc", text: CONFIG.notice }),
-        h("div", { className: "cta" }, [call, h("span", { className: "cap", text: mobile ? CONFIG.mobileCaption : CONFIG.desktopCaption })])
+        h("div", { className: "cta" }, [call, lead, h("span", { className: "cap", text: mobile ? CONFIG.mobileCaption : CONFIG.desktopCaption })])
       ]),
       h("div", { className: "foot" }, [today, cl])
     ]);
@@ -286,6 +304,8 @@
     if (!CONFIG.reopenChip || chip) return;
     ensureHost();
     chip = h("button", { className: "chip", type: "button", text: CONFIG.reopenLabel });
+    // SKV-1223-SEO: 청라지식산업센터.site 휴대폰 하단 고정 버튼(전화·상담)을 칩이 가리지 않게 올린다.
+    if (isMobile() && ON_SITE) chip.style.bottom = "calc(72px + env(safe-area-inset-bottom))";
     chip.addEventListener("click", function () { open("reopen"); });
     host.__root.appendChild(chip);
   }

@@ -223,10 +223,6 @@ export function HomePage() {
               <strong>현장</strong>
               <span>인천광역시 서해구 파랑로 451</span>
             </li>
-            <li>
-              <strong>홍보관</strong>
-              <span>인천광역시 서해구 파랑로 451 (청라 SK V1, 105호)</span>
-            </li>
           </ul>
           <div className="map-links">
             <a className="naver" href={NAVER_MAP} target="_blank" rel="noreferrer">

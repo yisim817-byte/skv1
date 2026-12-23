@@ -17,6 +17,7 @@ import {
   pageImage,
 } from "@/lib/site-data";
 import { LOCATION_FAQ, PAGE_BODY, PAGE_CAPTIONS, PAGE_FAQ, IMAGE_COPY, DIRECT_QA, CROSS_LINK, CAPACITY_QA } from "@/lib/page-body";
+import { INFO_VIDEOS } from "@/lib/info-videos";
 import { Img, imgDims } from "./Img";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -104,6 +105,7 @@ export function ContentPage({ slug }: { slug: string }) {
         {page.kind === "news" ? <NewsBoard /> : null}
         {page.kind === "tv" ? <PromoFilm /> : null}
         {page.kind === "youtube" ? <YoutubeFilm /> : null}
+        {page.kind === "youtube" ? <InfoVideoList /> : null}
         {/* R103 D10: 이미지·영상이 보여 주는 내용을 글자로 옮긴 캡션 */}
         {PAGE_CAPTIONS[page.slug] ? <p className="overview-facts-note">{PAGE_CAPTIONS[page.slug]}</p> : null}
         {page.kind === "location" ? <MapButtons /> : null}
@@ -283,6 +285,33 @@ function YoutubeFilm() {
         allowFullScreen
       />
     </div>
+  );
+}
+
+function InfoVideoList() {
+  return (
+    <section className="overview-facts page-body-text" aria-labelledby="info-video-title">
+      <h2 id="info-video-title" className="overview-facts-title">
+        지식산업센터 정보영상 {INFO_VIDEOS.length}편
+      </h2>
+      <p>계약 전에 많이 묻는 내용을 짧게 정리한 영상입니다. 제목을 누르면 유튜브에서 열립니다.</p>
+      {INFO_VIDEOS.map((video) => (
+        <div className="page-body-block" key={video.watch}>
+          <h3 className="page-body-h3">
+            <a href={video.watch} target="_blank" rel="noreferrer">
+              {video.title}
+            </a>
+          </h3>
+          <p className="overview-facts-note">
+            {video.form} · {video.length}
+          </p>
+          <p>{video.summary}</p>
+          <p>
+            자세한 글: <a href={video.page.href}>{video.page.label}</a>
+          </p>
+        </div>
+      ))}
+    </section>
   );
 }
 

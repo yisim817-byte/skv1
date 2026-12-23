@@ -15,15 +15,111 @@ export type BodyBlock = {
 export type PageBody = { title: string; blocks: BodyBlock[]; note: string };
 
 export const PAGE_BODY: Record<string, PageBody> = {
+  "place.html": {
+    title: "청라 SK V1 배치도에 표시된 위치",
+    blocks: [
+      {
+        p: [
+          { t: "배치도 아래쪽에 파랑로(20m), 왼쪽에 봉수대로 501번길(30m)이 있습니다. 주출입구 2곳과 부출입구 1곳, 차량진입구와 차량진출구가 모두 파랑로 쪽에 표시되어 있습니다.", src: "IMG:sub/place.webp" },
+        ],
+      },
+      {
+        h3: "도로·출입구·외부 공간",
+        head: ["구분", "배치도 표기", "그림에서의 위치"],
+        rows: [
+          { cells: ["도로", "파랑로(20m)", "건물 아래쪽"], src: "IMG:sub/place.webp" },
+          { cells: ["도로", "봉수대로 501번길(30m)", "건물 왼쪽"], src: "IMG:sub/place.webp" },
+          { cells: ["사람 출입", "주출입구 2곳, 부출입구 1곳", "파랑로 쪽. 부출입구가 두 주출입구 사이"], src: "IMG:sub/place.webp" },
+          { cells: ["차량 출입", "차량진입구, 차량진출구", "파랑로 쪽. 진입구는 왼쪽, 진출구는 오른쪽"], src: "IMG:sub/place.webp" },
+          { cells: ["외부 공간", "공개공지-1, 공개공지-2", "파랑로 쪽. 공개공지-1은 왼쪽 모서리"], src: "IMG:sub/place.webp" },
+          { cells: ["건물 위", "옥상정원 5곳, 테라스 2곳", "옥상정원은 옥상 여러 곳, 테라스는 파랑로 쪽"], src: "IMG:sub/place.webp" },
+          { cells: ["주변", "녹지, F3-2-1BL", "녹지는 위쪽, F3-2-1BL은 오른쪽"], src: "IMG:sub/place.webp" },
+        ],
+      },
+    ],
+    note: "출처: 배치도 이미지의 표기. 상기 CG는 소비자의 이해를 돕기 위해 제작된 것으로 실제와 다를 수 있습니다. 차량 제원별 진입 여부는 현장에서 확인하시기 바랍니다.",
+  },
+  "regional.html": {
+    title: "청라 SK V1 광역 위치도에 표시된 곳",
+    blocks: [
+      {
+        head: ["구분", "위치도 표기", "그림에서의 위치"],
+        rows: [
+          { cells: ["역", "커넬웨이역(예정-003)", "청라 SK V1 왼쪽"], src: "IMG:sub/regional.webp" },
+          { cells: ["역", "가정역", "오른쪽 위"], src: "IMG:sub/regional.webp" },
+          { cells: ["도로", "중봉로 교차로", "청라 SK V1 왼쪽"], src: "IMG:sub/regional.webp" },
+          { cells: ["생활시설", "홈플러스·롯데마트", "왼쪽"], src: "IMG:sub/regional.webp" },
+          { cells: ["체육시설", "인천아시아드 주경기장", "위쪽"], src: "IMG:sub/regional.webp" },
+          { cells: ["주거단지", "루원시티 프라디움", "오른쪽 위"], src: "IMG:sub/regional.webp" },
+          { cells: ["산업시설", "지엠 청라주행시험장, 지엠 테크니컬센터", "왼쪽 아래"], src: "IMG:sub/regional.webp" },
+        ],
+      },
+      {
+        p: [
+          { t: "위치도에서 예정으로 적힌 곳은 커넬웨이역입니다. 개통 시기는 미정이고 역명은 바뀔 수 있습니다.", src: "IMG:sub/regional.webp 예정-003 · SITE:개발계획 각주" },
+        ],
+      },
+    ],
+    note: "출처: 광역 위치도 이미지의 표기. CG이므로 실제 크기 및 거리와 차이가 있어 거리와 소요시간은 적지 않습니다.",
+  },
+  "environment_02.html": {
+    title: "개발계획 이미지에 적힌 내용",
+    blocks: [
+      {
+        h3: "서울지하철 7호선 연장(예정·개통 시기 미정)",
+        head: ["구분", "이미지 표기"],
+        rows: [
+          { cells: ["사업구간", "석남역(7호선) ~ 청라국제도시역(공항철도)"], src: "IMG:sub/environment_02.webp" },
+          { cells: ["사업규모", "연장 10.7km, 정거장 7개소"], src: "IMG:sub/environment_02.webp" },
+          { cells: ["사업기간", "2019년 ~ 2027년(2021년 착공 / 2027년 개통 예정). 제작 당시 표기이며 현재 개통 시기는 미정"], src: "IMG:sub/environment_02.webp · SITE:각주" },
+          { cells: ["사업시행", "인천광역시"], src: "IMG:sub/environment_02.webp" },
+          { cells: ["가까운 역", "커넬웨이역(예정-003)"], src: "IMG:sub/environment_02.webp" },
+        ],
+      },
+      {
+        p: [
+          { t: "서울 7호선 청라 연장은 공사 중이며 개통 시기는 미정입니다. 인천시 2026년 8월 14일 보도자료는 시민감시단이 연장사업 현장을 점검한다고 안내합니다. 입주 계획에는 현재 이용할 수 있는 교통편을 기준으로 삼으시기 바랍니다.", src: "인천광역시 보도자료 2026-08-14" },
+        ],
+      },
+      {
+        h3: "IHP 도시첨단산업단지 업종배치계획도",
+        head: ["구역", "이미지 표기"],
+        rows: [
+          { cells: ["동쪽 구역", "IT(정보통신), (신)소재, 로봇"], src: "IMG:sub/environment_02.webp 범례" },
+          { cells: ["서쪽 구역", "자동차, IT(정보통신), (신)소재, 로봇"], src: "IMG:sub/environment_02.webp 범례" },
+          { cells: ["첨단산업집적센터", "청라 SK V1 자리의 위쪽과 아래쪽에 표시"], src: "IMG:sub/environment_02.webp" },
+          { cells: ["기업유치용지", "현대모비스(주)가 적힌 가운데 구역"], src: "IMG:sub/environment_02.webp" },
+          { cells: ["장기임대", "서쪽 구역 아래 끝"], src: "IMG:sub/environment_02.webp" },
+        ],
+      },
+    ],
+    note: "출처: 개발계획 이미지의 표기, 인천광역시 보도자료(2026-08-14). 업종별 입주 가능 여부는 관리기관에 확인하시기 바랍니다.",
+  },
+  "floorplan.html": {
+    title: "횡단면도에 표시된 공용·지원 공간",
+    blocks: [
+      {
+        head: ["층", "횡단면도 표기"],
+        rows: [
+          { cells: ["옥상", "옥상정원, ELEV.기계실"], src: "IMG:sub/floorplan.webp" },
+          { cells: ["지상 8층", "휴게공간, 복도, ELEV.홀"], src: "IMG:sub/floorplan.webp" },
+          { cells: ["지상 2층", "공장(제조형)과 공장(부대창고), 지상주차장(DRIVE IN SYSTEM)"], src: "IMG:sub/floorplan.webp" },
+          { cells: ["지상 1층", "지원시설, 하역장, 지상주차장"], src: "IMG:sub/floorplan.webp" },
+          { cells: ["지하 1층", "공장, 지원시설, 입주자 회의실, 지하주차장"], src: "IMG:sub/floorplan.webp" },
+          { cells: ["지하 2층", "공장(부대창고), 입주자 편의시설, 용원실(여), 저수조 관리층, 지하주차장"], src: "IMG:sub/floorplan.webp" },
+        ],
+      },
+    ],
+    note: "출처: 횡단면도 이미지의 표기. 도면에 적힌 공간의 현재 운영 여부와 이용 범위는 관리 규정으로 확인하시기 바랍니다.",
+  },
   "location.html": {
     title: "청라 SK V1 주소·오시는길 안내",
     blocks: [
       {
-        h3: "현장·홍보관 주소",
+        h3: "현장 주소",
         head: ["구분", "내용"],
         rows: [
           { cells: ["현장", "인천광역시 서해구 파랑로 451 (종전 표기: 인천시 서구 파랑로 451)"], src: "IMG:sub/location.webp 현장 · SITE:홈 오시는길 현장 · CB p29" },
-          { cells: ["홍보관", "인천광역시 서해구 파랑로 451 (청라 SK V1, 105호)"], src: "IMG:sub/location.webp 홍보관 · SITE:홈 오시는길 홍보관 · CB p29" },
           { cells: ["셔틀버스", "무료운영 중 (청라 SK V1 ~ 가정역)"], src: "IMG:sub/location.webp · SITE:홈 오시는길 셔틀 버스" },
           { cells: ["입주", "즉시 입주 가능"], src: "IMG:sub/location.webp 원형 표기 '즉시 입주 가능'" },
           { cells: ["분양 문의", "1833-3872"], src: "SITE:홈 오시는길 분양 문의 · SITE_PHONE" },
@@ -178,7 +274,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
         ],
       },
     ],
-    note: "출처: 시스템 특화 이미지, 분양 상담자료(2025-09) p3. 상기 내용은 편집 과정상 오류가 있을 수 있으니 자세한 내용은 홍보관에서 확인하시기 바랍니다.",
+    note: "출처: 시스템 특화 이미지, 분양 상담자료(2025-09) p3. 상기 내용은 편집 과정상 오류가 있을 수 있으니 자세한 내용은 대표번호 1833-3872로 확인하시기 바랍니다.",
   },
   "amenities.html": {
     title: "청라 SK V1 부대시설 안내",
@@ -281,11 +377,11 @@ export const PAGE_BODY: Record<string, PageBody> = {
           { cells: ["A TYPE", "1002호~1017호", "51.41", "16.27", "36.03", "103.71"], src: "IMG:sub/unit_a.webp" },
           { cells: ["B TYPE", "1024호~1045호, 1067호~1073호", "49.81", "15.77", "34.91", "100.49"], src: "IMG:sub/unit_b.webp" },
           { cells: ["C TYPE", "1052호~1057호, 1060호~1065호", "40.26", "12.74", "28.22", "81.22"], src: "IMG:sub/unit_c.webp" },
-          { cells: ["D TYPE", "홍보관 확인", "51.11", "16.18", "35.82", "103.11"], src: "IMG:sub/unit_d.webp (이미지의 호실 표기가 C TYPE과 같아 옮기지 않음)" },
+          { cells: ["D TYPE", "1074호~1080호, 1098호~1106호", "51.11", "16.18", "35.82", "103.11"], src: "IMG:sub/unit_d.webp" },
         ],
       },
     ],
-    note: "출처: 라이브오피스 타입 이미지, 오피스업무 특화 이미지, 분양 상담자료(2025-09) p16. 표기된 면적, 호실 등은 오류가 있을 수 있으니 자세한 내용은 반드시 홍보관에서 확인하시기 바랍니다.",
+    note: "출처: 라이브오피스 타입 이미지, 오피스업무 특화 이미지, 분양 상담자료(2025-09) p16. 표기된 면적, 호실 등은 오류가 있을 수 있으니 자세한 내용은 대표번호 1833-3872로 확인하시기 바랍니다.",
   },
   "floor.html": {
     title: "청라 SK V1 층별 구성 안내",
@@ -316,7 +412,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
         ],
       },
     ],
-    note: "출처: 층별안내 이미지, 분양 상담자료(2025-09) p3·p17~p28. 상기에 표기된 면적, 호실 등은 오류가 있을 수 있으니 자세한 내용은 반드시 홍보관에서 확인하시기 바랍니다.",
+    note: "출처: 층별안내 이미지, 분양 상담자료(2025-09) p3·p17~p28. 상기에 표기된 면적, 호실 등은 오류가 있을 수 있으니 자세한 내용은 대표번호 1833-3872로 확인하시기 바랍니다.",
   },
 };
 
@@ -325,17 +421,12 @@ export const LOCATION_FAQ: { q: string; a: string; src: string }[] = [
   {
     q: "청라 SK V1 주소는 어디인가요?",
     a: "청라 SK V1의 주소는 인천광역시 서해구(구 서구) 파랑로 451이며, 지번 주소 청라동 202-2와 같은 곳입니다. 청라 SK V1 분양 문의 대표번호는 1833-3872입니다. 청라하늘대교(구 제3연륙교)는 2026년 1월 5일 개통했습니다.",
-    src: "SITE:홈 오시는길 현장·홍보관 · SITE:사업개요 소재지(종전 표기)",
+    src: "SITE:홈 오시는길 현장 · SITE:사업개요 소재지(종전 표기)",
   },
   {
     q: "셔틀버스가 있나요?",
     a: "청라 SK V1~가정역 셔틀버스가 무료로 운영 중이며, 운영 주체는 인천 서해구청입니다.",
     src: "SITE:홈 오시는길 셔틀 버스·주석",
-  },
-  {
-    q: "홍보관은 어디에 있나요?",
-    a: "청라 SK V1 홍보관은 인천광역시 서해구 파랑로 451, 청라 SK V1 105호에 있습니다. 방문 전 대표번호 1833-3872로 일정을 확인하시기 바랍니다.",
-    src: "location.html 홍보관 칸 · 홈 오시는길 홍보관",
   },
   {
     q: "청라 SK V1 입주 시기는 언제인가요?",
@@ -348,18 +439,8 @@ export const LOCATION_FAQ: { q: string; a: string; src: string }[] = [
 export const PAGE_FAQ: Record<string, { q: string; a: string; src: string }[]> = {
   "drive.html": [
     {
-      q: "직선형 드라이브인은 어떻게 구성되어 있나요?",
-      a: "3번 회전으로 7층까지 도달하는 직선형 드라이브인 설계입니다.",
-      src: "page-body.ts drive.html",
-    },
-    {
       q: "도어투도어 시스템은 무엇인가요?",
-      a: "각 사업장 안으로 들어가는 도어투도어 시스템이 적용되었습니다.",
-      src: "page-body.ts drive.html",
-    },
-    {
-      q: "차량 진입은 어떻게 되나요?",
-      a: "차량이 각 사업장 안으로 진입하여 운반, 물류 작업에 유리한 구조입니다.",
+      a: "각 사업장 안으로 들어가는 도어투도어 시스템이 적용되었습니다. 차량이 각 사업장 안으로 진입하여 운반, 물류 작업에 유리한 구조입니다.",
       src: "page-body.ts drive.html",
     },
     {
@@ -375,11 +456,6 @@ export const PAGE_FAQ: Record<string, { q: string; a: string; src: string }[]> =
     {
       q: "청라 SK V1 층고는 얼마인가요?",
       a: "지상 2~7층 제조형 공장의 층고는 5,600mm이며 천정마감이 없습니다. 분양 상담자료(2025-09) 횡단면도 기준입니다.",
-      src: "page-body.ts drive.html",
-    },
-    {
-      q: "청라 SK V1 바닥하중은 얼마인가요?",
-      a: "바닥하중은 현장에서 확인하시기 바랍니다.",
       src: "page-body.ts drive.html",
     },
     {
@@ -446,11 +522,6 @@ export const PAGE_FAQ: Record<string, { q: string; a: string; src: string }[]> =
       a: "층별 평면 이미지에는 호수별 전용면적, 주거공용면적, 공급면적, 기타공용면적, 계약면적이 ㎡ 단위로 표기되어 있습니다.",
       src: "page-body.ts floor.html",
     },
-    {
-      q: "연면적 합계는 어떻게 안내되어 있나요?",
-      a: "지상층 소계는 98,724.51㎡, 지하층 소계는 27,287.22㎡로 연면적 합계 126,011.73㎡입니다. 호실은 공장(지식산업센터) 574실, 공장(부대창고) 26실, 지원시설(근린생활시설) 46실입니다.",
-      src: "page-body.ts floor.html",
-    },
   ],
   "amenities.html": [
     {
@@ -469,19 +540,7 @@ export const PAGE_FAQ: Record<string, { q: string; a: string; src: string }[]> =
       src: "page-body.ts amenities.html",
     },
   ],
-  "finance.html": [
-    {
-      q: "호실별 분양가는 이 페이지에 있나요?",
-      a: "호실별 분양가 숫자는 이 페이지에 없습니다. 금액은 홍보관 또는 대표번호 1833-3872로 확인합니다.",
-      src: "금융 페이지에 금액표가 없음",
-    },
-  ],
   "overview.html": [
-    {
-      q: "분양창고는 몇 실인가요?",
-      a: "공장(부대창고)은 26실이고 지식산업센터는 574실이며 근린생활시설은 46실입니다.",
-      src: "사업개요 호실 구성",
-    },
     {
       q: "청라 SK V1 주차는 몇 대인가요?",
       a: "청라 SK V1 주차는 895대(전기차 22대 제외)로 안내되어 있습니다.",
@@ -491,21 +550,6 @@ export const PAGE_FAQ: Record<string, { q: string; a: string; src: string }[]> =
       q: "청라 SK V1 건폐율과 용적률은 얼마인가요?",
       a: "사업개요 기준 건폐율은 71.21%, 용적률은 432.93%입니다.",
       src: "OVERVIEW_FACTS 건폐율 / 용적률 칸",
-    },
-    {
-      q: "청라 SK V1 근린생활시설은 몇 실인가요?",
-      a: "근린생활시설은 46실입니다. 지식산업센터는 574실, 분양창고는 26실입니다.",
-      src: "사업개요 호실 구성",
-    },
-    {
-      q: "청라 SK V1 연면적은 얼마인가요?",
-      a: "연면적은 126,011.73㎡이며 지하 2층~지상 10층 철근콘크리트구조입니다.",
-      src: "OVERVIEW_QA 규모 문장",
-    },
-    {
-      q: "청라 SK V1 분양 상담은 어디서 받나요?",
-      a: "현장 홍보관(청라 SK V1 105호)과 대표번호 1833-3872에서 받을 수 있습니다. 호실별 면적과 분양조건은 상담 때 최신 자료로 안내합니다.",
-      src: "overview.html 본문 첫 문단",
     },
     {
       q: "청라 SK V1 층별 용도는 무엇인가요?",
@@ -539,9 +583,6 @@ export const PAGE_FAQ: Record<string, { q: string; a: string; src: string }[]> =
   ],
   "environment_02.html": [
     { q: "청라 SK V1이 있는 IHP 도시첨단산업단지는 어떤 곳인가요?", a: "분양 상담자료(2025-09)에 따르면 청라 IHP 도시첨단산업단지는 면적 1,169,241.9㎡, 사업시행자 한국토지주택공사(LH)이며, 업종배치계획도에는 자동차·IT(정보통신)·(신)소재·로봇 업종이 표시되어 있습니다. 청라 SK V1은 이 산업단지(청라국제도시 도시첨단산업단지) 안의 지식산업센터입니다.", src: "분양 상담자료(2025-09) p2 지역지구·p8 IHP 사업개요·업종배치계획도" },
-  ],
-  "tv.html": [
-    { q: "청라 SK V1 홍보영상은 어디서 볼 수 있나요?", a: "청라 SK V1 홍보영상은 이 페이지에서 시청할 수 있습니다. 첫 화면에는 SK V1 간판이 보이는 건물 외관이 나옵니다.", src: "PAGE_DESCRIPTIONS·PAGE_CAPTIONS tv.html" },
   ],
 };
 
@@ -634,9 +675,37 @@ export const CAPACITY_QA: Record<string, { q: string; a: string; src: string }[]
   ],
 };
 
+const STORE = "https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.store";
+
 // R114 D4: 질문형 H2. 첫 문단은 이미지·화면 문장만. 드라이브인 7층 문답은 화면에 이미 있어 추가하지 않음.
 // 게이트(q_without_150_answer)는 질문형 H2 첫 p가 150자 이상이라, 직답 문장을 이어서 150자 이상으로 맞춘다.
 export const DIRECT_QA: Record<string, { q: string; a: string; src: string; link?: { text: string; href: string } }[]> = {
+  "tv2.html": [
+    {
+      q: "청라 SK V1 정보영상은 무엇을 근거로 만들었나요?",
+      a: "영상마다 설명란에 근거를 적었습니다. 공실률은 산업통상부 2026년 9월 10일 발표, 입주 시설은 산업집적법 제28조의5, 분양가표와 전용률은 청라 SK V1 면적표를 기준으로 했습니다. 업종별 적용은 관리기관에, 대출과 대여는 심사와 계약 조건으로 확인합니다.",
+      src: "영상 설명란",
+    },
+    {
+      q: "영상에 나오는 1060호는 계약할 수 있나요?",
+      a: "영상의 1060호는 구조와 면적 계산을 설명하려고 쓴 호실입니다. 영상에 나온다고 해서 지금 계약할 수 있다는 뜻은 아닙니다. 계약할 수 있는 호실과 조건은 대표번호 1833-3872로 확인하시기 바랍니다.",
+      src: "영상 설명란(구조 설명용)",
+    },
+  ],
+  "finance.html": [
+    {
+      q: "청라 SK V1 분양가는 어디에서 확인하나요?",
+      a: "실사를 공개한 호실의 분양가는 청라지식산업센터.store 분양조건 페이지에 2026년 11월 30일 기준으로 있습니다. 이 페이지에는 금액을 적지 않습니다. 가격은 호실마다 다르므로 관심 호실의 조건은 대표번호 1833-3872로 확인하시기 바랍니다.",
+      src: "가격 안내 위치",
+      link: { text: "청라지식산업센터.store 분양조건 페이지", href: `${STORE}/finance` },
+    },
+    {
+      q: "청라 SK V1 임대나 월세는 어디에 문의하나요?",
+      a: "이 사이트는 청라 SK V1 분양을 안내하며 임대료와 월세 시세는 다루지 않습니다. 분양받은 호실을 임대하려는 경우에는 산업단지 입주계약과 임대 신고를 먼저 확인합니다. 순서는 지식산업센터 임대 조건 페이지에 정리했습니다.",
+      src: "임대 조건 안내 위치",
+      link: { text: "지식산업센터 임대 조건 페이지", href: `${STORE}/lease` },
+    },
+  ],
   "office.html": [
     {
       q: "청라 SK V1 오피스 전호실 발코니는 어느 층 기준인가요?",
@@ -647,7 +716,7 @@ export const DIRECT_QA: Record<string, { q: string; a: string; src: string; link
   "amenities.html": [
     {
       q: "청라 SK V1에는 어떤 부대시설이 있나요?",
-      a: "옥상 하늘정원, 8층 휴게공간, 8층 테라스정원, 1층 세미나실이 있습니다. 8층은 업무형 오피스가 있는 층입니다. 현재 구내식당은 없습니다(2026년 10월 21일 현장 확인 기준). 시설별 위치와 이용 범위는 관리 규정에 따라 달라질 수 있으므로 방문 상담 때 현장에서 확인하시기 바랍니다. 문의는 대표번호 1833-3872입니다.",
+      a: "옥상 하늘정원, 8층 휴게공간, 8층 테라스정원, 1층 세미나실이 있습니다. 8층은 업무형 오피스가 있는 층입니다. 현재 구내식당은 없습니다(2026년 10월 21일 현장 확인 기준). 시설별 위치와 이용 범위는 관리 규정으로 확인하시기 바랍니다. 문의는 대표번호 1833-3872입니다.",
       src: "IMG:sub/amenities.jpg 소제목·표지",
     },
   ],
@@ -687,16 +756,15 @@ export const DIRECT_QA: Record<string, { q: string; a: string; src: string; link
   ],
   "overview.html": [
     {
+      q: "청라 SK V1은 오피스텔인가요?",
+      a: "아닙니다. 청라 SK V1은 오피스텔이 아니라 지식산업센터입니다. 지식산업센터 574실, 부대창고 26실, 근린생활시설 46실로 구성됩니다. 8~9층 업무형 오피스와 10층 라이브오피스도 업무공간이며 주거·숙박시설이 아닙니다. 전입신고처럼 자주 헷갈리는 내용은 라이브오피스 뜻과 전입신고 안내에서 확인합니다.",
+      src: "사업개요 호실 구성",
+      link: { text: "라이브오피스 뜻과 전입신고 안내", href: `${STORE}/liveoffice-guide` },
+    },
+    {
       q: "청라 SK V1은 가산·당산·구로 등 다른 지역 SK V1 센터와 같은 건물인가요?",
       a: "청라 SK V1은 인천광역시 서해구(구 서구) 파랑로 451(종전 표기: 인천광역시 서구 파랑로 451)에 있는 지식산업센터입니다. 지하 2층~지상 10층 철근콘크리트구조이며, 대지면적 16,159.1㎡, 연면적 126,011.73㎡입니다. 이름이 같은 다른 지역 SK V1 센터의 기사·수치는 청라 SK V1에 적용되지 않습니다.",
       src: "overview 화면 주소·규모 문장 + 동명 건물 구분 안내(새 숫자 없음)",
-    },
-  ],
-  "finance.html": [
-    {
-      q: "청라 SK V1 취득세·재산세 혜택은 누구에게 해당하나요?",
-      a: "지식산업센터를 최초로 분양받아 직접 사용하는 입주 중소기업이 검토 대상입니다. 지방세특례제한법 제58조의2에 따라 취득세 35%, 재산세 35% 경감을 검토하며 2028년 12월 31일까지 적용되는 한시 규정입니다. 분양받았다는 사실만으로 자동 적용되지 않고, 직접 사용하지 않거나 일찍 팔거나 임대하면 추징될 수 있습니다. 계약 전에 관할 지자체와 세무 전문가에게 확인하시기 바랍니다.",
-      src: "finance.html 혜택.2 본문 두 문장·각주. 계약금 문구는 쓰지 않음",
     },
   ],
   "tv.html": [
@@ -706,40 +774,14 @@ export const DIRECT_QA: Record<string, { q: string; a: string; src: string; link
       src: "PAGE_FAQ tv.html·PAGE_CAPTIONS tv.html·푸터 대표번호",
     },
   ],
-  "environment_02.html": [
-    {
-      q: "청라 SK V1 주변 7호선 청라 연장은 언제 개통하나요?",
-      a: "서울 7호선 청라 연장은 공사 중이며 개통 시기는 미정입니다. 인천시 2026년 8월 14일 보도자료는 시민감시단이 연장사업 현장을 점검한다고 안내합니다. 역명과 일정은 관계기관 사정에 따라 바뀔 수 있으므로, 입주 계획에는 현재 이용할 수 있는 교통편을 기준으로 삼으시기 바랍니다.",
-      src: "environment_02.html 화면 각주. 예정 표기 유지",
-    },
-  ],
-  "place.html": [
-    {
-      q: "청라 SK V1 배치도에서 주출입구와 파랑로는 어떻게 표시되나요?",
-      a: "청라 SK V1 배치도 CG입니다. 대지경계선 안의 옥상정원·테라스와 주출입구, 주출입구 쪽 파랑로와 반대편 녹지가 함께 표시되어 있습니다. 상기 CG는 소비자의 이해를 돕기 위해 제작된 것으로 실제와 다를 수 있습니다. 출입 위치는 배치도 이미지에서 확인하고, 호실 조건은 현장에서 확인하시기 바랍니다.",
-      src: "PAGE_CAPTIONS place.html·같은 페이지 FAQ 각주",
-    },
-  ],
-  "regional.html": [
-    {
-      q: "청라 SK V1 광역 위치도에 예정으로 적힌 곳은 어디인가요?",
-      a: "청라 SK V1 광역 위치도 CG입니다. 커넬웨이역(예정)·중봉로 교차로·인천아시아드 주경기장·루원시티 프라디움·홈플러스·롯데마트·지엠 청라주행시험장·지엠 테크니컬센터가 함께 표시되어 있습니다. 상기 CG는 소비자의 이해를 돕기 위해 제작된 것으로 실제 크기 및 거리 등과 차이가 있습니다. 예정 표기는 위치도 CG에 적힌 그대로입니다.",
-      src: "PAGE_CAPTIONS regional.html·페이지 각주. 예정 표기 유지",
-    },
-  ],
-  "floorplan.html": [
-    {
-      q: "청라 SK V1 횡단면도에 층별 용도는 어떻게 표시되나요?",
-      a: "청라 SK V1 횡단면도에는 공장(제조형)·공장(업무형)·라이브오피스·지원시설·분양창고와 지상주차장·지하주차장·하역장이 층별로 표시되어 있습니다. 상기 CG(일러스트)는 소비자의 이해를 돕기 위해 제작된 것으로 실제와 다를 수 있습니다. 층별 용도는 이 횡단면 일러스트에서 확인합니다.",
-      src: "floorplan.html FAQ 화면 문장·페이지 각주",
-    },
-  ],
 };
 
-const STORE = "https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.store";
 
 // R114 D5: 페이지당 1개. 앵커는 청라지식산업센터.store 해당 페이지 설명.
 export const CROSS_LINK: Record<string, { href: string; text: string }> = {
+  "finance.html": { href: `${STORE}/tax-benefits`, text: "지식산업센터 취득세·재산세 감면 요건과 추징" },
+  "floorplan.html": { href: `${STORE}/area-guide`, text: "전용률과 분양가표 읽는 법" },
+  "environment_02.html": { href: `https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.site/process`, text: "청라 IHP 지식산업센터 입주 절차" },
   "drive.html": { href: `${STORE}/drivein`, text: "드라이브인 시스템 공장 상세(실사·이용 조건)" },
   "unit.html": { href: `${STORE}/liveoffice`, text: "라이브오피스 실사·복층 구조 안내" },
   "office.html": { href: `${STORE}/office`, text: "업무형 오피스 실사·공간 구성" },

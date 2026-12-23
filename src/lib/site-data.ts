@@ -414,10 +414,10 @@ export const FLOORS = [
 ] as const;
 
 export const UNITS = [
-  ["A TYPE", "sub/unit_a.webp", "m/assets/images/sub/m_unit_a.webp"],
-  ["B TYPE", "sub/unit_b.webp", "m/assets/images/sub/m_unit_b.webp"],
+  ["A TYPE", "sub/unit_a_v2.webp", "m/assets/images/sub/m_unit_a_v2.webp"],
+  ["B TYPE", "sub/unit_b_v2.webp", "m/assets/images/sub/m_unit_b_v2.webp"],
   ["C TYPE", "sub/unit_c_v2.webp", "m/assets/images/sub/m_unit_c_v2.webp"],
-  ["D TYPE", "sub/unit_d.webp", "m/assets/images/sub/m_unit_d.webp"],
+  ["D TYPE", "sub/unit_d_v2.webp", "m/assets/images/sub/m_unit_d_v2.webp"],
 ] as const;
 
 export type NewsItem = {

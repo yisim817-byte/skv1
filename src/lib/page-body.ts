@@ -11,6 +11,8 @@ export type BodyBlock = {
   p?: Sourced[];
   rows?: { cells: string[]; src: string }[];
   head?: string[];
+  /** 표 제목에 붙는 자료 기준. 없으면 분양 상담자료(2025-09) */
+  basis?: string;
 };
 export type PageBody = { title: string; blocks: BodyBlock[]; note: string };
 
@@ -25,6 +27,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
       },
       {
         h3: "도로·출입구·외부 공간",
+        basis: "배치도 이미지",
         head: ["구분", "배치도 표기", "그림에서의 위치"],
         rows: [
           { cells: ["도로", "파랑로(20m)", "건물 아래쪽"], src: "IMG:sub/place.webp" },
@@ -43,6 +46,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
     title: "청라 SK V1 광역 위치도에 표시된 곳",
     blocks: [
       {
+        basis: "광역 위치도 이미지",
         head: ["구분", "위치도 표기", "그림에서의 위치"],
         rows: [
           { cells: ["역", "커넬웨이역(예정-003)", "청라 SK V1 왼쪽"], src: "IMG:sub/regional.webp" },
@@ -67,6 +71,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
     blocks: [
       {
         h3: "서울지하철 7호선 연장(예정·개통 시기 미정)",
+        basis: "개발계획 이미지, 확인일 2026-12-24",
         head: ["구분", "이미지 표기"],
         rows: [
           { cells: ["사업구간", "석남역(7호선) ~ 청라국제도시역(공항철도)"], src: "IMG:sub/environment_02_v2.webp" },
@@ -78,6 +83,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
       },
       {
         h3: "7호선 청라 연장 최신 발표 (2026년 12월 16일)",
+        basis: "인천광역시 보도자료·언론 보도 2026-12-16",
         head: ["구분", "발표 내용"],
         rows: [
           { cells: ["1단계 (석남역~스타필드 청라)", "건설공사를 2028년 9월까지 마칠 계획입니다. 인천시장은 2029년 7월 개통을 목표로 제시했으며, 개통 시기는 미정입니다."], src: "인천광역시 보도자료 2026-12-16 · 인천일보·서울신문 2026-12-16(개통 목표)" },
@@ -87,6 +93,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
       },
       {
         h3: "GTX-D·GTX-E 계획 (고시 전·시기 미정)",
+        basis: "인천광역시 보도자료 2026-12-04, 확인일 2026-12-24",
         head: ["구분", "확인된 내용"],
         rows: [
           { cells: ["발표", "2026년 12월 4일 공청회에서 공개된 제5차 국가철도망 구축계획(2026~2035)안에 신규사업으로 포함됐습니다."], src: "인천광역시 보도자료 2026-12-04" },
@@ -101,6 +108,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
       },
       {
         h3: "IHP 도시첨단산업단지 업종배치계획도",
+        basis: "업종배치계획도 이미지",
         head: ["구역", "이미지 표기"],
         rows: [
           { cells: ["동쪽 구역", "IT(정보통신), (신)소재, 로봇"], src: "IMG:sub/environment_02_v2.webp 범례" },
@@ -117,6 +125,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
     title: "횡단면도에 표시된 공용·지원 공간",
     blocks: [
       {
+        basis: "횡단면도 이미지",
         head: ["층", "횡단면도 표기"],
         rows: [
           { cells: ["옥상", "옥상정원, ELEV.기계실"], src: "IMG:sub/floorplan.webp" },
@@ -135,6 +144,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
     blocks: [
       {
         h3: "현장 주소",
+        basis: "오시는길 이미지, 분양 상담자료(2025-09)",
         head: ["구분", "내용"],
         rows: [
           { cells: ["현장", "인천광역시 서해구 파랑로 451 (종전 표기: 인천시 서구 파랑로 451)"], src: "IMG:sub/location.webp 현장 · SITE:홈 오시는길 현장 · CB p29" },
@@ -390,6 +400,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
       },
       {
         h3: "타입별 면적 (단위: ㎡, 타입 이미지 표기 기준)",
+        basis: "타입 이미지, 2026-11-30 호실 자료",
         head: ["타입", "호실", "전용면적", "공용면적", "주차장면적", "계약면적"],
         rows: [
           { cells: ["A TYPE", "1002호~1017호", "51.41", "16.30", "36.01", "103.72"], src: "IMG:sub/unit_a_v2.webp · 26.11.30 호실 자료" },

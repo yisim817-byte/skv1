@@ -10,6 +10,7 @@ import {
 } from "@/lib/site-data";
 import { HOME_QA } from "@/lib/page-body";
 import { Img } from "./Img";
+import { RelatedPages } from "./RelatedPages";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -251,6 +252,7 @@ export function HomePage() {
             <p>{a}</p>
           </div>
         ))}
+        <RelatedPages slug="" />
       </section>
       <SiteFooter />
     </div>

@@ -1,6 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ContentPage } from "@/components/ContentPage";
-import { PAGE_DESCRIPTIONS, PAGE_TITLES, SITE_DESCRIPTION, getPage, pageJsonLd, pageOgMeta } from "@/lib/site-data";
+import { PAGE_DESCRIPTIONS, PAGE_TITLES, SITE_DESCRIPTION, getPage, pageJsonLd, pageOgMeta, ROBOTS_META } from "@/lib/site-data";
 
 export const Route = createFileRoute("/pages/$")({
   beforeLoad: ({ params }) => {
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/pages/$")({
     const url = `https://www.skv1.site/pages/${slug}`;
     return {
       meta: [
+        ...(page ? [ROBOTS_META] : []),
         { title },
         {
           name: "description",

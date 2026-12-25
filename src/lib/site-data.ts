@@ -249,6 +249,61 @@ export const OVERVIEW_FACTS_NOTE =
 // 출처: 분양 상담자료(상담북, 2025-09) p3·p10~p14·p16, 2026년 잔여호실 안내자료(출입문 규격).
 export type PageSummary = { title: string; rows: [string, string][]; note: string };
 
+// 본문 끝 「함께 보면 좋은 안내」. 글자는 대상 쪽의 주제어를 쓴다.
+const PAGE_TOPIC: Record<string, string> = {
+  "overview.html": "청라 SK V1 규모와 호실 구성",
+  "location.html": "현장 주소와 오시는 길",
+  "environment.html": "교통·입지환경",
+  "environment_02.html": "7호선 연장·GTX 개발계획",
+  "regional.html": "광역 위치도",
+  "drive.html": "드라이브인 구조와 층고",
+  "office.html": "업무형 오피스 층고와 발코니",
+  "unit.html": "라이브오피스 타입별 면적",
+  "floor.html": "층별 용도와 바닥면적",
+  "floorplan.html": "건물 횡단면도",
+  "place.html": "건물 배치도와 출입구",
+  "amenities.html": "옥상정원·휴게공간 등 부대시설",
+  "managesystey.html": "건물 관리·보안 시스템",
+  "finance.html": "취득세·재산세 감면 검토 요건",
+  "benefit.html": "기업 이전 세제 안내",
+  "media.html": "언론보도 기사 목록",
+  "tv.html": "청라 SK V1 홍보영상",
+  "tv2.html": "지식산업센터 정보영상 10편",
+};
+const PAGE_RELATED: Record<string, string[]> = {
+  "": ["overview.html", "drive.html", "unit.html", "location.html"],
+  "overview.html": ["floor.html", "place.html", "location.html", "managesystey.html"],
+  "location.html": ["regional.html", "environment.html", "place.html", "overview.html"],
+  "environment.html": ["environment_02.html", "regional.html", "location.html", "media.html"],
+  "environment_02.html": ["environment.html", "regional.html", "location.html", "media.html"],
+  "regional.html": ["location.html", "environment_02.html", "environment.html", "place.html"],
+  "drive.html": ["floor.html", "floorplan.html", "managesystey.html", "tv.html"],
+  "office.html": ["unit.html", "amenities.html", "floor.html", "benefit.html"],
+  "unit.html": ["office.html", "floor.html", "amenities.html", "finance.html"],
+  "floor.html": ["floorplan.html", "unit.html", "office.html", "drive.html"],
+  "floorplan.html": ["floor.html", "drive.html", "place.html", "amenities.html"],
+  "place.html": ["floorplan.html", "amenities.html", "location.html", "drive.html"],
+  "amenities.html": ["managesystey.html", "place.html", "floorplan.html", "office.html"],
+  "managesystey.html": ["amenities.html", "drive.html", "floorplan.html", "overview.html"],
+  "finance.html": ["benefit.html", "unit.html", "overview.html", "tv2.html"],
+  "benefit.html": ["finance.html", "overview.html", "office.html", "tv2.html"],
+  "media.html": ["tv.html", "tv2.html", "environment_02.html", "benefit.html"],
+  "tv.html": ["tv2.html", "media.html", "drive.html", "overview.html"],
+  "tv2.html": ["tv.html", "media.html", "finance.html", "unit.html"],
+};
+
+export const relatedPages = (slug: string) =>
+  (PAGE_RELATED[slug] ?? []).map((to) => ({ href: `/pages/${to}`, label: PAGE_TOPIC[to] }));
+
+// 본문 안에 출처 문구가 없던 쪽의 자료 기준 한 줄.
+export const PAGE_SOURCE: Record<string, string> = {
+  "benefit.html": "자료 기준: 분양 상담자료(2025-09), 자료 기준일 2026-10-09",
+  "environment.html": "자료 기준: 입지환경 이미지의 표기, 인천광역시 보도자료(2026-08-14, 2026-12-04, 2026-12-16)",
+  "media.html": "자료 기준: 언론사 게재 기사 목록, 가장 최근 기사 2026-03-04",
+  "tv.html": "자료 기준: 청라 SK V1 홍보영상(3분 59초), 게시일 2026-09-25",
+  "tv2.html": "자료 기준: 유튜브 공개 영상 10편, 확인일 2026-12-25",
+};
+
 export const PAGE_SUMMARIES: Record<string, PageSummary> = {
   "drive.html": {
     title: "청라 SK V1 제조물류 특화 요약",
@@ -291,10 +346,28 @@ export const SITE_DESCRIPTION =
 
 const OG_COVER = { src: "https://www.skv1.site/og/cover.jpg", alt: "청라 SK V1 건물 외관" };
 const OG_BY_SLUG: Record<string, { src: string; alt: string }> = {
+  "overview.html": { src: "https://www.skv1.site/og/building.jpg", alt: "청라 SK V1 건물 외관" },
+  "location.html": { src: "https://www.skv1.site/og/regional.jpg", alt: "청라 SK V1 광역 위치도" },
+  "regional.html": { src: "https://www.skv1.site/og/regional.jpg", alt: "청라 SK V1 광역 위치도" },
+  "environment.html": { src: "https://www.skv1.site/og/environment.jpg", alt: "청라 SK V1 입지환경 지도" },
+  "environment_02.html": { src: "https://www.skv1.site/og/development.jpg", alt: "청라 IHP 도시첨단산업단지 업종배치계획도" },
+  "unit.html": { src: "https://www.skv1.site/og/liveoffice.jpg", alt: "청라 SK V1 라이브오피스 복층 내부" },
+  "place.html": { src: "https://www.skv1.site/og/place.jpg", alt: "청라 SK V1 배치도" },
+  "amenities.html": { src: "https://www.skv1.site/og/garden.jpg", alt: "청라 SK V1 8층 옥외정원(공용부)" },
+  "managesystey.html": { src: "https://www.skv1.site/og/building.jpg", alt: "청라 SK V1 건물 외관" },
+  "finance.html": { src: "https://www.skv1.site/og/building.jpg", alt: "청라 SK V1 건물 외관" },
+  "benefit.html": { src: "https://www.skv1.site/og/building.jpg", alt: "청라 SK V1 건물 외관" },
+  "tv.html": { src: "https://www.skv1.site/og/film.jpg", alt: "청라 SK V1 홍보영상 첫 장면" },
+  "tv2.html": { src: "https://www.skv1.site/og/film.jpg", alt: "청라 SK V1 홍보영상 첫 장면" },
   "office.html": { src: "https://www.skv1.site/og/office.jpg", alt: "청라 SK V1 업무형 오피스 호실 내부" },
   "drive.html": { src: "https://www.skv1.site/og/drive.jpg", alt: "청라 SK V1 직선형 드라이브인 내부" },
   "floor.html": { src: "https://www.skv1.site/og/floor.jpg", alt: "청라 SK V1 1층 평면" },
   "floorplan.html": { src: "https://www.skv1.site/og/section.jpg", alt: "청라 SK V1 횡단면 도면" },
+};
+
+export const ROBOTS_META = {
+  name: "robots",
+  content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
 };
 
 export function pageOgMeta(slug = "") {
@@ -330,8 +403,8 @@ export const PAGE_TITLES: Record<string, string> = {
 
 export const PAGE_DESCRIPTIONS: Record<string, string> = {
   "overview.html": "청라 SK V1 사업개요 — 인천 서해구 파랑로 451, 지하 2층~지상 10층, 지식산업센터 574실·부대창고 26실·근린생활시설 46실 구성. 상담 1833-3872",
-  "environment.html": "청라 SK V1 입지환경 — 청라하늘대교는 2026년 1월 5일 개통했습니다. 7호선 연장(예정·개통 시기 미정)과 GTX-D·E 계획(고시 전·시기 미정)을 2026년 12월 발표 기준으로 안내합니다.",
-  "environment_02.html": "청라 SK V1 개발계획 — 청라하늘대교는 2026년 1월 5일 개통했습니다. 7호선 연장(예정·개통 시기 미정)과 GTX-D·E 계획(고시 전·시기 미정)의 2026년 12월 발표 내용을 정리했습니다.",
+  "environment.html": "청라 SK V1 입지환경 — 청라하늘대교는 2026년 1월 5일 개통했습니다. 7호선 연장(예정·개통 시기 미정)과 GTX-D·E 계획(고시 전·시기 미정)을 2026년 12월 기준으로 안내합니다.",
+  "environment_02.html": "청라 SK V1 개발계획 — 청라하늘대교는 2026년 1월 5일 개통했습니다. 7호선 연장(예정·개통 시기 미정)과 GTX-D·E 계획(고시 전·시기 미정)의 2026년 12월 발표 내용입니다.",
   "regional.html": "청라 SK V1 광역 위치도 — 청라하늘대교는 영종과 청라를 잇고 2026년 1월 5일 개통했습니다. CG는 실제 거리와 다를 수 있습니다. 커넬웨이역은 예정입니다.",
   "drive.html": "청라 SK V1 드라이브인은 3번 회전으로 7층까지 올라가는 직선형 구조입니다. 제조형 공장 층고, 호실 출입문 크기, 지하 1층 구간별 층고를 안내합니다.",
   "office.html": "청라 SK V1 오피스업무 특화 — 전호실 발코니(지상2~9층 공장기준)와 라이브오피스 테라스 설계를 CG와 현장 실사 사진으로도 함께 안내합니다.",
@@ -369,6 +442,10 @@ export const SITE_JSON_LD = {
       // R103 D5: 화면·설명문에 쓰인 표기만(설명문 「청라 SK V1(SKV1)」, 홈 제목 「SK V1」)
       alternateName: ["SKV1", "SK V1"],
       url: `${SITE_ORIGIN}/`,
+      sameAs: [
+        "https://www.youtube.com/channel/UCvgJ7LvyeM3PMMU2exUJGtA",
+        "https://blog.naver.com/star_7777",
+      ],
       inLanguage: "ko-KR",
       about: { "@id": BUILDING_ID },
       publisher: {
@@ -384,6 +461,8 @@ export const SITE_JSON_LD = {
       "@id": BUILDING_ID,
       name: SITE_NAME,
       address: BUILDING_ADDRESS,
+      // 좌표: 브이월드(국토교통부) 주소 검색 「인천광역시 서해구 파랑로 451」
+      geo: { "@type": "GeoCoordinates", latitude: 37.521416, longitude: 126.650321 },
     },
   ],
 };
@@ -566,26 +645,29 @@ export const PAGE_MODIFIED_20261006 = new Set([
 // R103: 본문(main)을 바꾼 6페이지(홈·overview·location·place·regional·tv)만 2026-11-12. 공용 푸터 로고 alt만 바뀐 페이지는 날짜를 두지 않는다.
 // R59에서 PAGE_LASTMOD로 대체. 값은 운영 sitemap lastmod 그대로. 화면 자료 기준일 문구는 바꾸지 않는다.
 export const PAGE_LASTMOD: Record<string, string> = {
-  "": "2026-12-24",
-  "overview.html": "2026-12-24",
-  "location.html": "2026-12-24",
-  "office.html": "2026-12-23",
-  "unit.html": "2026-12-24",
-  "floor.html": "2026-12-24",
-  "floorplan.html": "2026-12-24",
-  "finance.html": "2026-12-24",
-  "benefit.html": "2026-12-23",
-  "amenities.html": "2026-12-24",
-  "drive.html": "2026-12-24",
-  "environment.html": "2026-12-24",
-  "environment_02.html": "2026-12-24",
-  "managesystey.html": "2026-12-24",
-  "media.html": "2026-12-23",
-  "place.html": "2026-12-24",
-  "regional.html": "2026-12-24",
-  "tv.html": "2026-12-24",
-  "tv2.html": "2026-12-24",
+  "": "2026-12-25",
+  "overview.html": "2026-12-25",
+  "location.html": "2026-12-25",
+  "office.html": "2026-12-25",
+  "unit.html": "2026-12-25",
+  "floor.html": "2026-12-25",
+  "floorplan.html": "2026-12-25",
+  "finance.html": "2026-12-25",
+  "benefit.html": "2026-12-25",
+  "amenities.html": "2026-12-25",
+  "drive.html": "2026-12-25",
+  "environment.html": "2026-12-25",
+  "environment_02.html": "2026-12-25",
+  "managesystey.html": "2026-12-25",
+  "media.html": "2026-12-25",
+  "place.html": "2026-12-25",
+  "regional.html": "2026-12-25",
+  "tv.html": "2026-12-25",
+  "tv2.html": "2026-12-25",
 };
+
+// 모든 쪽이 저장소 첫 커밋(2026-09-25)에 함께 들어왔다.
+export const PAGE_FIRST_PUBLISHED = "2026-09-25";
 
 export const OVERVIEW_QA: [string, string][] = [
   [
@@ -637,6 +719,7 @@ const PAGE_VIDEOS: Record<string, { slug: string; name: string; description: str
 };
 
 export function pageJsonLd(slug: string, title: string, description: string) {
+  const og = OG_BY_SLUG[slug] ?? OG_COVER;
   const url = slug ? `${SITE_ORIGIN}/pages/${slug}` : `${SITE_ORIGIN}/`;
   const graph: Record<string, unknown>[] = [
     {
@@ -648,7 +731,9 @@ export function pageJsonLd(slug: string, title: string, description: string) {
       inLanguage: "ko-KR",
       isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
       publisher: ORG_REF,
+      datePublished: PAGE_FIRST_PUBLISHED,
       dateModified: PAGE_LASTMOD[slug],
+      primaryImageOfPage: { "@type": "ImageObject", url: og.src, width: 1200, height: 630, caption: og.alt },
       // R103 D6: 모든 페이지가 같은 건물 노드를 가리킨다.
       about: { "@id": BUILDING_ID },
     },

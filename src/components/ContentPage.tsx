@@ -19,6 +19,7 @@ import {
 import { LOCATION_FAQ, PAGE_BODY, PAGE_CAPTIONS, PAGE_FAQ, IMAGE_COPY, DIRECT_QA, CROSS_LINK, CAPACITY_QA } from "@/lib/page-body";
 import { INFO_VIDEOS } from "@/lib/info-videos";
 import { Img, imgDims } from "./Img";
+import { RelatedPages } from "./RelatedPages";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -123,6 +124,7 @@ export function ContentPage({ slug }: { slug: string }) {
         ) : null}
         <CrossLink slug={page.slug} />
         <EligibilityNote slug={page.slug} />
+        <RelatedPages slug={page.slug} />
       </main>
       <SiteFooter />
     </div>
@@ -152,7 +154,7 @@ function Picture({
       {lazy ? (
         <Img src={src} alt={alt} />
       ) : (
-        <img src={src} alt={alt} decoding="async" {...imgDims(src)} />
+        <img src={src} alt={alt} decoding="async" fetchPriority="high" {...imgDims(src)} />
       )}
     </picture>
   );
@@ -336,6 +338,7 @@ function OverviewFacts() {
         청라 SK V1 사업개요 요약
       </h2>
       <table>
+        <caption>청라 SK V1 규모·호실 구성 (분양 상담자료 2025-09, 자료 기준일 2026-10-09)</caption>
         <tbody>
           {OVERVIEW_FACTS.map(([k, v]) => (
             <tr key={k}>
@@ -370,6 +373,7 @@ function PageSummaryTable({ slug }: { slug: string }) {
         {summary.title}
       </h2>
       <table>
+        <caption>{summary.title} (분양 상담자료 2025-09 기준)</caption>
         <tbody>
           {summary.rows.map(([k, v]) => (
             <tr key={k}>
@@ -413,6 +417,9 @@ function PageBodyText({ slug }: { slug: string }) {
           {block.rows ? (
             <div className="page-body-table">
               <table>
+                <caption>
+                  {block.h3 ?? body.title} · 기준: {block.basis ?? "분양 상담자료(2025-09)"}
+                </caption>
                 {block.head ? (
                   <thead>
                     <tr>

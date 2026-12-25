@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomePage } from "@/components/HomePage";
-import { SITE_DESCRIPTION, pageJsonLd, pageOgMeta } from "@/lib/site-data";
+import { SITE_DESCRIPTION, pageJsonLd, pageOgMeta, ROBOTS_META } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://www.skv1.site/" }],
     meta: [
+      ROBOTS_META,
       { property: "og:url", content: "https://www.skv1.site/" },
       // R114 D1: og·twitter description은 홈 meta description(SITE_DESCRIPTION)과 같은 문장.
       { property: "og:description", content: SITE_DESCRIPTION },

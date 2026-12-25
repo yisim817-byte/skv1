@@ -30,10 +30,8 @@ export const Route = createRootRoute({
       // R103 D4: 기존 favicon.svg를 그대로 변환한 /favicon.ico(16·32·48)·/apple-touch-icon.png(180)·/site.webmanifest
       { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
       { rel: "alternate", type: "application/rss+xml", title: "청라 SK V1", href: "https://www.skv1.site/rss.xml" },
+      { rel: "preload", as: "font", type: "font/woff2", href: "/skv1/fonts/NanumSquareR.woff2", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://cdn.jsdelivr.net" },
-      { rel: "preload", as: "style", href: "https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css" },
-      { rel: "stylesheet", href: "https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css" },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],

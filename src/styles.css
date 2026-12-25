@@ -1,5 +1,31 @@
 @import "tailwindcss";
 
+/* 나눔스퀘어(네이버, SIL OFL 1.1). 고지: public/skv1/fonts/LICENSE.txt */
+@font-face {
+  font-family: "NanumSquare";
+  font-weight: 300;
+  font-display: swap;
+  src: url("/skv1/fonts/NanumSquareL.woff2") format("woff2");
+}
+@font-face {
+  font-family: "NanumSquare";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/skv1/fonts/NanumSquareR.woff2") format("woff2");
+}
+@font-face {
+  font-family: "NanumSquare";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/skv1/fonts/NanumSquareB.woff2") format("woff2");
+}
+@font-face {
+  font-family: "NanumSquare";
+  font-weight: 800;
+  font-display: swap;
+  src: url("/skv1/fonts/NanumSquareEB.woff2") format("woff2");
+}
+
 @theme {
   --color-ink: #111111;
   --color-paper: #ffffff;
@@ -1352,6 +1378,29 @@
   font-weight: 600;
   color: #333;
   white-space: nowrap;
+}
+
+.overview-facts caption {
+  caption-side: top;
+  padding: 0 0 10px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--color-note);
+}
+
+.related-pages ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.related-pages a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .overview-facts-note {

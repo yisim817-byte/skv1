@@ -5,6 +5,8 @@
 //   SITE:<위치> = 이미 사이트에 게시된 텍스트
 // 상담자료의 '서구' 표기는 2026-07-01 행정구 변경에 따라 '서해구'로 적고 종전 표기를 병기한다(기존 OVERVIEW_FACTS와 같은 규칙).
 
+const GUIDE = "https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.site";
+
 export type Sourced = { t: string; src: string; link?: { text: string; href: string } };
 export type BodyBlock = {
   h3?: string;
@@ -103,6 +105,7 @@ export const PAGE_BODY: Record<string, PageBody> = {
       },
       {
         p: [
+          { t: "청라국제도시 개발 현황에서 주요 사업의 단계와 원문을 한 표로 볼 수 있습니다.", src: "연결", link: { text: "청라국제도시 개발 현황", href: `${GUIDE}/cheongna` } },
           { t: "두 사업 모두 일정과 노선이 바뀔 수 있습니다. 7호선 연장 현장은 2026년 8월 14일 보도자료에서 안내한 시민감시단이 점검합니다. 입주 계획에는 현재 이용할 수 있는 교통편을 기준으로 삼으시기 바랍니다.", src: "인천광역시 보도자료 2026-08-14 · 2026-12-16" },
         ],
       },
@@ -811,11 +814,12 @@ export const DIRECT_QA: Record<string, { q: string; a: string; src: string; link
 };
 
 
-// R114 D5: 페이지당 1개. 앵커는 청라지식산업센터.store 해당 페이지 설명.
+// R114 D5: 페이지당 1개. 앵커는 청라지식산업센터.store·.site 해당 페이지 설명.
 export const CROSS_LINK: Record<string, { href: string; text: string }> = {
   "finance.html": { href: `${STORE}/tax-benefits`, text: "지식산업센터 취득세·재산세 감면 요건과 추징" },
   "floorplan.html": { href: `${STORE}/area-guide`, text: "전용률과 분양가표 읽는 법" },
-  "environment_02.html": { href: `https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.site/process`, text: "청라 IHP 지식산업센터 입주 절차" },
+  "environment.html": { href: `${GUIDE}/cheongna`, text: "청라국제도시 개발 현황" },
+  "environment_02.html": { href: `${GUIDE}/process`, text: "청라 IHP 지식산업센터 입주 절차" },
   "drive.html": { href: `${STORE}/drivein`, text: "드라이브인 시스템 공장 상세(실사·이용 조건)" },
   "unit.html": { href: `${STORE}/liveoffice`, text: "라이브오피스 실사·복층 구조 안내" },
   "office.html": { href: `${STORE}/office`, text: "업무형 오피스 실사·공간 구성" },

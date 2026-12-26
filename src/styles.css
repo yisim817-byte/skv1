@@ -901,7 +901,7 @@
 .sub-hero-bg {
   position: absolute;
   inset: 0;
-  background: url("/skv1/assets/images/sub/sub-title-bg.jpg") center / cover no-repeat;
+  background: url("/skv1/assets/images/sub/sub-title-bg.webp") center / cover no-repeat;
   animation: hero-zoom 2.4s ease both;
 }
 

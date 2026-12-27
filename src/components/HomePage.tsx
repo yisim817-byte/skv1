@@ -7,6 +7,7 @@ import {
   SITE_PHONE,
   SITE_PHONE_TEL,
   SPECIALS,
+  homeMorePages,
 } from "@/lib/site-data";
 import { HOME_QA } from "@/lib/page-body";
 import { Img } from "./Img";
@@ -30,6 +31,7 @@ export function HomePage() {
   return (
     <div className="home">
       <SiteHeader tone="home" />
+      <main>
       <section className="hero">
         <video
           className="hero-still"
@@ -55,7 +57,7 @@ export function HomePage() {
             청라에서 다시 없을 비즈니스 캠퍼스!
           </p>
           <p className="hero-sub" style={{ marginTop: 16, fontSize: 15, lineHeight: 1.65, maxWidth: 640 }}>
-            청라 SK V1은 인천 서해구 파랑로 451의 지식산업센터입니다. 지식산업센터 574실·분양창고
+            청라 SK V1(청라 SKV1)은 인천 서해구 파랑로 451의 지식산업센터입니다. 지식산업센터 574실·분양창고
             26실·근린생활시설 46실과 직선형 드라이브인으로 구성됩니다. 호실 조건은 분양
             상담자료(2025-09)로 확인합니다.
           </p>
@@ -252,8 +254,21 @@ export function HomePage() {
             <p>{a}</p>
           </div>
         ))}
+        <section className="overview-facts related-pages" aria-labelledby="home-pages-title">
+          <h2 id="home-pages-title" className="overview-facts-title">
+            청라 SK V1 쪽별 안내
+          </h2>
+          <ul>
+            {homeMorePages.map(({ href, label }) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
         <RelatedPages slug="" />
       </section>
+      </main>
       <SiteFooter />
     </div>
   );

@@ -1435,6 +1435,20 @@
   color: #333;
 }
 
+.page-answer {
+  margin: 0 0 28px;
+}
+
+.page-answer p {
+  margin: 0;
+}
+
+.page-answer .overview-facts-note {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-note);
+}
+
 .page-body-block {
   margin: 0 0 22px;
 }

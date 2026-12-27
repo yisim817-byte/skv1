@@ -292,6 +292,12 @@ const PAGE_RELATED: Record<string, string[]> = {
   "tv2.html": ["tv.html", "media.html", "finance.html", "unit.html"],
 };
 
+// 첫 화면 본문이 이미 연결하는 쪽을 뺀 나머지. 첫 화면 아래 「쪽별 안내」에 쓴다.
+const HOME_LINKED = new Set([...PAGE_RELATED[""], "environment.html"]);
+export const homeMorePages = Object.entries(PAGE_TOPIC)
+  .filter(([slug]) => !HOME_LINKED.has(slug))
+  .map(([slug, label]) => ({ href: `/pages/${slug}`, label }));
+
 export const relatedPages = (slug: string) =>
   (PAGE_RELATED[slug] ?? []).map((to) => ({ href: `/pages/${to}`, label: PAGE_TOPIC[to] }));
 
@@ -624,6 +630,61 @@ export const PAGE_LEADS: Record<string, string> = {
   "unit.html":
     "청라 SK V1 라이브오피스는 인천 서해구 파랑로 451 지식산업센터의 지상 10층 업무공간입니다. A·B·C·D 타입 평면으로 안내됩니다. 면적과 잔여 여부는 현장에서 확인합니다.",
 };
+// 본문 맨 앞의 답 문단. 값은 모두 같은 쪽이나 이 사이트 화면에 이미 있는 것만 쓴다.
+export const PAGE_ANSWERS: Record<string, { t: string; basis: string }> = {
+  "overview.html": {
+    t: "청라 SK V1의 규모는 지하 2층~지상 10층, 연면적 126,011.73㎡입니다. 호실은 지식산업센터 574실, 부대창고 26실, 근린생활시설 46실로 합계 646실입니다.",
+    basis: "분양 상담자료(2025-09), 자료 기준일 2026-10-09",
+  },
+  "unit.html": {
+    t: "청라 SK V1의 라이브오피스는 지상 10층에 있는 지식산업센터 업무공간입니다. 전용면적은 A타입 51.41㎡, B타입 49.81㎡, C타입 40.26㎡, D타입 51.11㎡입니다.",
+    basis: "분양 상담자료(2025-09), 라이브오피스 타입 안내 이미지",
+  },
+  "floor.html": {
+    t: "청라 SK V1의 층별 구성은 지하 2층 분양창고, 지하 1층~지상 1층 공장·지원시설, 지상 2~7층 제조형 공장과 드라이브인 주차장, 지상 8~10층 업무형 공간입니다. 이 가운데 10층이 라이브오피스입니다.",
+    basis: "분양 상담자료(2025-09) 층별개요",
+  },
+  "drive.html": {
+    t: "청라 SK V1의 드라이브인은 차량이 3번 회전으로 지상 7층까지 올라가는 직선형 구조입니다. 드라이브인 주차장은 지상 2~7층에 있으며, 호실 위치에 따라 차량 출입이 제한될 수 있습니다.",
+    basis: "분양 상담자료(2025-09), 2026년 잔여호실 안내자료",
+  },
+  "office.html": {
+    t: "청라 SK V1의 업무형 오피스는 지상 8~9층에 있으며 층고 5,600mm, 천정고 4,200mm입니다. 발코니는 지상 2~9층 공장 전 호실에 있습니다.",
+    basis: "분양 상담자료(2025-09) 층별개요·횡단면도",
+  },
+  "managesystey.html": {
+    t: "청라 SK V1의 시스템 특화는 24시간 CCTV 통합 감시, 로이복층 유리와 기밀성 높은 창호, 광케이블 정보통신 인프라의 세 가지입니다.",
+    basis: "시스템 특화 이미지, 분양 상담자료(2025-09)",
+  },
+  "amenities.html": {
+    t: "청라 SK V1의 부대시설은 옥상 하늘정원, 8층 휴게공간, 8층 테라스정원, 1층 세미나실입니다. 입주사가 함께 쓰는 편의시설이며 이용 범위는 관리 규정으로 확인합니다.",
+    basis: "부대시설 특화 이미지, 분양 상담자료(2025-09)",
+  },
+  "environment.html": {
+    t: "청라 SK V1의 교통 여건은 2026년 1월 5일 개통한 청라하늘대교와 공사 중인 7호선 청라 연장으로 나눠 봅니다. 7호선 연장의 개통 시기는 미정입니다.",
+    basis: "인천광역시 보도자료(2026-08-14, 2026-12-04, 2026-12-16)",
+  },
+  "environment_02.html": {
+    t: "청라 SK V1의 주변 개발계획은 공사 중인 7호선 청라 연장(개통 시기 미정)과 계획 단계인 GTX-D·E(고시 전·시기 미정)입니다. 7호선 1단계는 2028년 9월까지 공사를 마칠 계획입니다.",
+    basis: "인천광역시 보도자료(2026-12-04, 2026-12-16), 확인일 2026-12-24",
+  },
+  "place.html": {
+    t: "청라 SK V1의 배치도는 건물과 도로, 출입구의 위치를 보여 주는 CG입니다. 주출입구 2곳과 부출입구 1곳, 차량진입구와 차량진출구가 모두 파랑로 쪽에 있습니다.",
+    basis: "배치도 이미지, 확인일 2026-12-27",
+  },
+  "regional.html": {
+    t: "청라 SK V1의 광역 위치도는 사업지와 커넬웨이역(예정·개통 시기 미정), 가정역, 중봉로 교차로, 주변 산업·생활시설의 위치를 함께 표시한 CG입니다.",
+    basis: "광역 위치도 이미지, 확인일 2026-12-27",
+  },
+  "media.html": {
+    t: "청라 SK V1의 언론보도는 대한경제·뉴스핌·한경머니 등 언론사에 실린 기사 목록입니다. 가장 최근 기사는 2026년 3월 4일자이며, 제목을 누르면 언론사 원문이 열립니다.",
+    basis: "가장 최근 기사 2026-03-04, 언론사 게재 기사 목록",
+  },
+  "tv2.html": {
+    t: "청라 SK V1의 유튜브 영상은 공실 확인, 입주계약, 라이브오피스, 전용률, 드라이브인을 다룬 지식산업센터 정보영상 10편입니다. 영상마다 자세한 글을 함께 연결했습니다.",
+    basis: "유튜브 공개 영상 10편, 확인일 2026-12-25",
+  },
+};
 // SEO_PUSH 2026-10-06: 본문을 바꾼 페이지는 dateModified 갱신
 export const PAGE_MODIFIED_20261012 = new Set(["benefit.html"]); // v14.0 §2 세제 비노출
 export const PAGE_MODIFIED_20261009 = new Set(["managesystey.html", "floor.html"]);
@@ -645,25 +706,25 @@ export const PAGE_MODIFIED_20261006 = new Set([
 // R103: 본문(main)을 바꾼 6페이지(홈·overview·location·place·regional·tv)만 2026-11-12. 공용 푸터 로고 alt만 바뀐 페이지는 날짜를 두지 않는다.
 // R59에서 PAGE_LASTMOD로 대체. 값은 운영 sitemap lastmod 그대로. 화면 자료 기준일 문구는 바꾸지 않는다.
 export const PAGE_LASTMOD: Record<string, string> = {
-  "": "2026-12-25",
-  "overview.html": "2026-12-25",
+  "": "2026-12-27",
+  "overview.html": "2026-12-27",
   "location.html": "2026-12-25",
-  "office.html": "2026-12-25",
-  "unit.html": "2026-12-25",
-  "floor.html": "2026-12-25",
+  "office.html": "2026-12-27",
+  "unit.html": "2026-12-27",
+  "floor.html": "2026-12-27",
   "floorplan.html": "2026-12-25",
   "finance.html": "2026-12-25",
   "benefit.html": "2026-12-25",
-  "amenities.html": "2026-12-25",
-  "drive.html": "2026-12-25",
-  "environment.html": "2026-12-26",
-  "environment_02.html": "2026-12-26",
-  "managesystey.html": "2026-12-25",
-  "media.html": "2026-12-25",
-  "place.html": "2026-12-25",
-  "regional.html": "2026-12-25",
+  "amenities.html": "2026-12-27",
+  "drive.html": "2026-12-27",
+  "environment.html": "2026-12-27",
+  "environment_02.html": "2026-12-27",
+  "managesystey.html": "2026-12-27",
+  "media.html": "2026-12-27",
+  "place.html": "2026-12-27",
+  "regional.html": "2026-12-27",
   "tv.html": "2026-12-25",
-  "tv2.html": "2026-12-25",
+  "tv2.html": "2026-12-27",
 };
 
 // 모든 쪽이 저장소 첫 커밋(2026-09-25)에 함께 들어왔다.

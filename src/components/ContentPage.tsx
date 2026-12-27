@@ -7,6 +7,7 @@ import {
   OVERVIEW_FACTS,
   OVERVIEW_FACTS_NOTE,
   OVERVIEW_QA,
+  PAGE_ANSWERS,
   PAGE_LEADS,
   PAGE_DEFS,
   PAGE_SUMMARIES,
@@ -94,6 +95,12 @@ export function ContentPage({ slug }: { slug: string }) {
       <main className="sub-main">
         <p className="sub-en-label">{page.en}</p>
         <p className="sub-ko">{page.title}</p>
+        {PAGE_ANSWERS[page.slug] ? (
+          <section className="page-answer page-body-text" aria-label="먼저 보는 답">
+            <p>{PAGE_ANSWERS[page.slug].t}</p>
+            <p className="overview-facts-note">자료 기준: {PAGE_ANSWERS[page.slug].basis}</p>
+          </section>
+        ) : null}
         {page.kind === "image" || page.kind === "location" ? (
           <Picture image={page.image} mobile={page.mobile} alt={`청라 SK V1 ${page.title} 안내 이미지`} />
         ) : null}
@@ -349,6 +356,11 @@ function OverviewFacts() {
         </tbody>
       </table>
       <p className="overview-facts-note">{OVERVIEW_FACTS_NOTE}</p>
+      <p className="overview-facts-note">
+        소재지의 구 이름이 서구에서 서해구로 바뀐 내용은{" "}
+        <a href="https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.site/cheongna/seohae-gu">인천 서해구 출범과 주소 표기</a>에
+        정리했습니다.
+      </p>
       {/* AEO:qa — 질문형 요약 (상기 사업개요 표 기준) */}
       {OVERVIEW_QA.map(([q, a]) => (
         <div className="overview-qa" key={q}>

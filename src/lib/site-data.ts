@@ -713,7 +713,7 @@ export const PAGE_LASTMOD: Record<string, string> = {
   "unit.html": "2026-12-27",
   "floor.html": "2026-12-27",
   "floorplan.html": "2026-12-25",
-  "finance.html": "2026-12-25",
+  "finance.html": "2026-12-31",
   "benefit.html": "2026-12-25",
   "amenities.html": "2026-12-27",
   "drive.html": "2026-12-27",

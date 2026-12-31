@@ -12,7 +12,7 @@ export function SiteFooter({ lead = true }: { lead?: boolean }) {
             <span>담당자가 확인한 뒤 연락드립니다.</span>
           </p>
           <div className="lead-band-btns">
-            <a href="/rent-register">임대 사전접수</a>
+            <a href="/rent-register">임대 사전 고객등록</a>
             <a href="/register">관심고객 등록</a>
           </div>
         </div>

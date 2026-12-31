@@ -13,14 +13,14 @@
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "skv1-two.vercel.app"
         }
       ],
-      "destination": "https://www.skv1.site/:path*",
+      "destination": "https://www.skv1.site/$1",
       "permanent": true
     }
   ],

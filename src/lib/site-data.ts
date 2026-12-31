@@ -706,7 +706,7 @@ export const PAGE_MODIFIED_20261006 = new Set([
 // R103: 본문(main)을 바꾼 6페이지(홈·overview·location·place·regional·tv)만 2026-11-12. 공용 푸터 로고 alt만 바뀐 페이지는 날짜를 두지 않는다.
 // R59에서 PAGE_LASTMOD로 대체. 값은 운영 sitemap lastmod 그대로. 화면 자료 기준일 문구는 바꾸지 않는다.
 export const PAGE_LASTMOD: Record<string, string> = {
-  "": "2026-12-27",
+  "": "2026-12-31",
   "overview.html": "2026-12-27",
   "location.html": "2026-12-25",
   "office.html": "2026-12-27",

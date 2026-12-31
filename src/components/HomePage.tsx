@@ -248,10 +248,17 @@ export function HomePage() {
       </section>
       {/* R103 D8·D9: 질문형 소제목 + 답 문단(히어로 소개 문단 문장 그대로). 기존 문답 블록 클래스를 그대로 쓴다. */}
       <section className="overview-facts" style={{ maxWidth: 1200, margin: "0 auto", padding: "56px 20px" }}>
-        {HOME_QA.map(({ q, a }) => (
+        {HOME_QA.map(({ q, a, link }) => (
           <div className="overview-qa" key={q}>
             <h2 className="overview-facts-title">{q}</h2>
             <p>{a}</p>
+            {link ? (
+              <p>
+                <a href={link.href} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>
+                  {link.text}
+                </a>
+              </p>
+            ) : null}
           </div>
         ))}
         <section className="overview-facts related-pages" aria-labelledby="home-pages-title">

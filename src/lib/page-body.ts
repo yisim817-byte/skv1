@@ -629,18 +629,46 @@ export const PAGE_FAQ: Record<string, { q: string; a: string; src: string }[]> =
   ],
 };
 
+const STORE = "https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.store";
+
+// 2026-12-31: 둘째 문답(특화설계)을 고객이 실제로 묻는 주차·입주·분양가·관리비·임대로 바꿨다. 새 수치 없음.
 // R103 D8·D9: 홈 질문형 소제목과 답 문단. 답은 홈 화면에 이미 있는 문장(히어로 소개 문단 3문장 + 자료 기준일 줄)을 글자 그대로 이어 붙였다.
 // 근거: docs/reports/R103_PROVENANCE.csv (ops/mailbox). FAQPage JSON-LD도 같은 문자열을 쓴다.
-export const HOME_QA: { q: string; a: string; src: string }[] = [
+export const HOME_QA: { q: string; a: string; src: string; link?: { text: string; href: string } }[] = [
   {
     q: "청라 SK V1은 어디에 있고 어떻게 구성되나요?",
     a: "청라 SK V1은 인천 서해구 파랑로 451의 지식산업센터입니다. 지식산업센터 574실·분양창고 26실·근린생활시설 46실과 직선형 드라이브인으로 구성됩니다. 호실 조건은 분양 상담자료(2025-09)로 확인합니다. 자료 기준일 2026-10-09 · 출처 분양 상담자료(2025-09)",
     src: "HomePage 히어로 소개 문단 3문장 + 자료 기준일 줄",
   },
   {
-    q: "청라 SK V1 홈에서 특화설계는 어떻게 안내되나요?",
-    a: "3번 회전만으로 7층까지 도달하여 동선이 편리한 직선형 드라이브인 시스템입니다. 차량이 각 사업장 안으로 진입하여 운반, 물류 작업에 유리한 도어투도어 시스템 적용입니다. 오피스 전호실 발코니 특화, 라이브오피스 테라스설계, 옥상정원 등 쾌적하고 개방감·채광을 고려한 설계입니다.",
-    src: "HomePage SPECIALS 화면 문장",
+    q: "청라 SK V1 주차는 몇 대이고 화물차가 호실 앞까지 가나요?",
+    a: "주차는 895대(전기차 22대 제외)입니다. 지상 2~7층은 차를 타고 올라가는 드라이브인 주차장이 있어 3번 회전으로 7층까지 도달합니다. 들어갈 수 있는 차량의 높이와 무게는 호실과 구간에 따라 다르므로 차량 제원을 알려 주시면 확인해 드립니다.",
+    src: "사업개요 주차대수 칸 · 층별 용도 칸 · SPECIALS 01",
+    link: { text: "드라이브인 구조와 층고", href: "/pages/drive.html" },
+  },
+  {
+    q: "청라 SK V1은 언제 입주할 수 있나요?",
+    a: "준공된 건물이라 즉시 입주할 수 있습니다. 호실별 잔금과 인도 일정은 계약 때 확인합니다. 산업단지 안이라 업종 확인과 입주계약을 먼저 거칩니다.",
+    src: "LOCATION_FAQ 입주 시기 · .site /process",
+    link: { text: "청라 IHP 입주 절차", href: "https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.site/process" },
+  },
+  {
+    q: "청라 SK V1 분양가는 어디에서 확인하나요?",
+    a: "대표 호실의 분양가와 할인 조건은 청라지식산업센터.store 분양조건 페이지에 기준일과 함께 있습니다. 가격은 호실마다 다르므로 관심 호실의 조건은 대표번호 1833-3872로 확인하시기 바랍니다.",
+    src: "DIRECT_QA finance.html 가격 안내 위치",
+    link: { text: "청라 SK V1 분양가와 분양조건", href: `${STORE}/finance` },
+  },
+  {
+    q: "청라 SK V1 관리비는 어떻게 계산하나요?",
+    a: "관리비는 단가를 어느 면적에 곱하는지와 포함 항목을 함께 봅니다. 청라 SK V1의 확인 기준은 청라지식산업센터.store 관리비 안내에 정리했습니다.",
+    src: "STORE /checklist",
+    link: { text: "청라 SK V1 관리비 확인 기준", href: `${STORE}/checklist` },
+  },
+  {
+    q: "청라 SK V1을 임대로 빌릴 수 있나요?",
+    a: "임대 호실과 임대료, 시기는 확정된 자료가 없어 적지 않습니다. 빌려서 입주하는 기업도 인천경제자유구역청과 입주계약을 맺어야 하므로 업종과 절차를 먼저 확인합니다.",
+    src: "STORE /rent",
+    link: { text: "청라 지식산업센터 임대, 임차 전 확인할 것", href: `${STORE}/rent` },
   },
 ];
 
@@ -718,7 +746,6 @@ export const CAPACITY_QA: Record<string, { q: string; a: string; src: string }[]
   ],
 };
 
-const STORE = "https://www.xn--oi2bo8o9lax7cl5fvuh0tfgyk.store";
 
 // R114 D4: 질문형 H2. 첫 문단은 이미지·화면 문장만. 드라이브인 7층 문답은 화면에 이미 있어 추가하지 않음.
 // 게이트(q_without_150_answer)는 질문형 H2 첫 p가 150자 이상이라, 직답 문장을 이어서 150자 이상으로 맞춘다.

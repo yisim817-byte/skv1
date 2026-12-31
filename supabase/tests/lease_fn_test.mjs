@@ -11,6 +11,6 @@ await send(good, "https://cheongna-jisan-site-abc-yisim817-6215s-projects.vercel
 for (const [k, v, e] of [["wishes", [], "wish"], ["wishes", ["3층", "3층"], "wish_dup"], ["wishes", ["99층"], "wish"], ["area", "x", "area"], ["biz", "", "biz"], ["biz", "900101-1234567", "rrn_blocked"], ["consent_notice", false, "consent_notice"], ["consent_privacy", false, "consent_privacy"], ["phone", "1", "phone"], ["hp", "bot", "rejected"]])
   assert.equal((await send({ ...good, [k]: v }))[1].reason, e, k);
 // 팝업에서 이름·연락처만 남긴 등록: 양식이 비운 항목을 기본값으로 채워 보낸다.
-[s, j] = await send({ name: "홍길동", phone: "010-0000-0000", company: "", biz: "상담 때 확인", wishes: ["상관없음"], area: "아직 정하지 않음", use: "", move_when: "", consent_privacy: true, consent_notice: true, consent_sms: false, consent_version: "LEASE-2026-12-31-v2" }); assert.equal(s, 200); assert.deepEqual(calls[2][1].p.wishes, ["상관없음"]);
+[s, j] = await send({ name: "홍길동", phone: "010-0000-0000", company: "", biz: "상담 때 확인", wishes: ["상관없음"], area: "아직 정하지 않음", use: "", move_when: "", consent_privacy: true, consent_notice: true, consent_sms: false, consent_version: "LEASE-2026-12-31-v3" }); assert.equal(s, 200); assert.deepEqual(calls[2][1].p.wishes, ["상관없음"]);
 assert.equal((await send(good, "https://evil.example"))[0], 403); assert.equal(calls.length, 3);
 console.log("PASS");

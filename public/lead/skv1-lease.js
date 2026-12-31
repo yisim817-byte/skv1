@@ -11,7 +11,7 @@
   "use strict";
   if (window.Skv1Lease) return;
   var ENDPOINT = "https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/skv1-lease-submit";
-  var PHONE = "1833-3872", TEL = "tel:18333872", CONSENT = "LEASE-2026-12-31-v2", BTN = "사전 고객등록";
+  var PHONE = "1833-3872", TEL = "tel:18333872", CONSENT = "LEASE-2026-12-31-v3", BTN = "사전 고객등록";
   var BLANK = { floor: "상관없음", area: "아직 정하지 않음", biz: "상담 때 확인" };
   var K2 = "xn--oi2bo8o9lax7cl5fvuh0tfgyk.store", K3 = "xn--oi2bo8o9lax7cl5fvuh0tfgyk.site";
   var HOST = location.hostname.replace(/^www\./, "");
@@ -95,9 +95,9 @@
           sel(id + "floor", "희망 층", FLOORS, "", true) + sel(id + "area", "필요 면적", AREA, "", true) + sel(id + "when", "입주 희망 시기", WHEN, "", true) + "</div></details>") +
         '<div class="skl-h" aria-hidden="true"><label>비워 두세요<input type="text" name="hp" tabindex="-1" autocomplete="off"></label></div>' +
         '<div class="skl-cs"><label class="skl-c"><input type="checkbox" id="' + id + 'privacy"><span><b>(필수)</b> 개인정보 수집·이용에 동의합니다</span></label>' +
-        '<details class="skl-n"><summary>수집·이용 내용 보기</summary><dl><dt>받는 곳</dt><dd>휴메인코리아</dd><dt>쓰는 목적</dt><dd>청라 SK V1 임대 상담, 등록 순서 관리, 임대 호실 안내</dd><dt>필수</dt><dd>이름, 연락처</dd>' + (co ? "" : "<dt>선택</dt><dd>회사명, 업종, 희망 층, 필요 면적, 입주 희망 시기</dd>") + '<dt>보유 기간</dt><dd>마지막 등록일부터 1년. 삭제를 요청하시면 바로 지웁니다.</dd></dl>' +
+        '<details class="skl-n"><summary>수집·이용 내용 보기</summary><dl><dt>받는 곳</dt><dd>휴메인코리아</dd><dt>쓰는 목적</dt><dd>청라 SK V1 임대 상담, 등록 순서 관리, 임대 호실 안내</dd><dt>필수</dt><dd>이름, 연락처</dd>' + (co ? "" : "<dt>선택</dt><dd>회사명, 업종, 희망 층, 필요 면적, 입주 희망 시기</dd>") + '<dt>보유 기간</dt><dd>마지막 등록일부터 1년. 삭제를 요청하시면 바로 지웁니다.</dd><dt>문자 수신 (선택)</dt><dd>청라 SK V1 임대 호실·조건·일정 안내(광고성 정보 포함)를 문자로 보내는 데 씁니다. 동의하지 않아도 등록할 수 있고, 언제든 거부하실 수 있습니다.</dd></dl>' +
         '<p>동의하지 않으실 수 있으며, 이 경우 전화 상담을 이용하실 수 있습니다. 임대인에게 정보를 전달해야 할 때는 따로 동의를 받습니다. 보관 서버와 알림 처리 업체는 <a href="' + POLICY + '" target="_blank" rel="noopener">개인정보처리방침</a>에 있습니다.</p></details>' +
-        (co ? "" : '<label class="skl-c"><input type="checkbox" id="' + id + 'sms"><span>(선택) 임대 시작 소식을 문자로 받겠습니다</span></label>') + "</div>" +
+        '<label class="skl-c"><input type="checkbox" id="' + id + 'sms"><span>(선택) 문자 안내 수신에 동의합니다</span></label></div>' +
         '<p class="skl-s" role="alert" hidden></p><button class="skl-b" type="submit">' + BTN + '</button><p class="skl-i">' + NOTICE + "</p></form>";
       var form = root.querySelector("form"), box = root.querySelector(".skl-s"), btn = root.querySelector(".skl-b"), started = false;
       var F = { name: "name", phone: "phone", consent_privacy: "privacy", rrn_blocked: "name" };
@@ -118,7 +118,7 @@
         var data = {
           name: v("name"), phone: phone, company: v("company"), biz: v("biz").length < 2 ? BLANK.biz : v("biz"), wishes: [v("floor") || BLANK.floor], area: v("area") || BLANK.area, use: "", move_when: v("when"),
           // consent_notice: v2부터 따로 체크받지 않고 버튼 바로 아래에 NOTICE 를 항상 보여 준다. 서버가 요구하는 값이라 「고지함」 뜻으로 보낸다.
-          consent_privacy: true, consent_notice: true, consent_sms: !!(el("sms") && el("sms").checked), consent_version: CONSENT, hp: form.elements.hp.value, test: test,
+          consent_privacy: true, consent_notice: true, consent_sms: el("sms").checked, consent_version: CONSENT, hp: form.elements.hp.value, test: test,
           page: location.pathname + (co ? "#popup" : "#lease"), referrer: (document.referrer || "").split("?")[0].slice(0, 300), utm: utm()
         };
         btn.disabled = true; btn.textContent = "등록하는 중";

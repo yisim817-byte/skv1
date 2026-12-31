@@ -3,7 +3,23 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "skv1.site" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "skv1.site"
+        }
+      ],
+      "destination": "https://www.skv1.site/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "skv1-two.vercel.app"
+        }
+      ],
       "destination": "https://www.skv1.site/:path*",
       "permanent": true
     }
@@ -11,7 +27,12 @@
   "headers": [
     {
       "source": "/(media|skv1)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ]
 }

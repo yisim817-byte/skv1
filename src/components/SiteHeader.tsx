@@ -113,6 +113,11 @@ export function SiteHeader({ tone }: { tone: "home" | "sub" }) {
               관심고객 등록
             </a>
           </li>
+          <li>
+            <a href="/rent-register" onClick={() => setOpen(false)}>
+              임대 사전고객 등록
+            </a>
+          </li>
         </ul>
       </div>
     </>

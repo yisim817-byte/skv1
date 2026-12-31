@@ -36,6 +36,27 @@
     reopenLabel: "분양조건 보기"
   };
 
+  // 임대 사전고객 안내(2026-12-31). 먼저 크게 뜨고, 분양조건은 안에서 버튼으로 연다. enabled = false 면 예전처럼 분양조건만 뜬다.
+  // 임대 호실·보증금·월세·시기는 확정 자료가 나오기 전에는 적지 않는다.
+  var RENT = {
+    enabled: true,
+    version: "2026-12-31-rent1",
+    eyebrow: "임대 사전고객 등록",
+    title: ["청라 SK V1 임대,", "원하는 평수와 층을", "먼저 알려 주세요"],
+    lead: "사무실·공장·창고로 쓸 공간을 찾는 기업의 희망 조건을 미리 받습니다.",
+    facts: [
+      { k: "층고", v: "5.6m", n: "지상 2~9층" },
+      { k: "설계하중", v: "12kN/㎡", n: "지상 2~7층 공장" },
+      { k: "주차", v: "895대", n: "전기차 22대 제외" }
+    ],
+    notice: "임대 대상 호실, 보증금, 월 임대료, 입주 시기는 아직 정해지지 않았습니다. 정해지면 등록하신 번호로 안내합니다. 산업단지 안 지식산업센터라 입주 업종 제한이 있고 관리기관 입주계약이 필요합니다. 층고·하중은 2023년 9월 입주자 모집공고 기준입니다.",
+    chip: "임대 사전등록",
+    saleLink: "분양조건 보기",
+    bannerTitle: "임대 사전고객 등록",
+    bannerText: "원하는 평수·층을 남겨 주세요",
+    bannerCta: "등록하기"
+  };
+
   if (typeof window === "undefined" || typeof document === "undefined") return;
   if (window.__skv1Popup) return;
   window.__skv1Popup = { version: CONFIG.version };
@@ -51,8 +72,9 @@
   var ON_SITE = /\.site$/.test(location.hostname) && location.hostname.indexOf("xn--") !== -1;
   var LEAD_URL = ON_SITE ? "/contact#register" : "/register";
   if (location.pathname.replace(/\/$/, "") === (ON_SITE ? "/contact" : "/register")) return;
+  if (/^\/(rent|rent-register)\/?$/.test(location.pathname)) return;
 
-  var KEY_HIDE = "skv1popup:hideUntil:" + CONFIG.version;
+  var KEY_HIDE = "skv1popup:hideUntil:" + CONFIG.version + (RENT.enabled ? ":" + RENT.version : "");
   var KEY_CLOSED = "skv1popup:closed:" + CONFIG.version;
 
   var scriptEl = document.currentScript;
@@ -92,6 +114,7 @@
         window.gtag("event", "skv1_popup", {
           popup_action: action,
           popup_version: CONFIG.version,
+          popup_view: view,
           popup_device: isMobile() ? "mobile" : "desktop"
         });
       }
@@ -172,14 +195,38 @@
     ".m .v.xl{font-size:32px}.m .v.l{font-size:22px}.m .v.s{font-size:15px}",
     ".m .btn{height:52px;font-size:16px}.m .cta{display:grid;grid-template-columns:1fr auto}.m .cta .cap{grid-column:1/-1}.m .btn{font-size:15px;gap:7px}.m .btn2{height:52px;font-size:14px;padding:0 12px}.m .cap{font-size:12px}",
     ".m .foot{background:#fff;border-top:0;padding:0 10px;height:44px}",
+    /* 임대 사전고객 */
+    ".card.r{width:980px;max-height:calc(100vh - 32px)}",
+    ".r .two{display:grid;grid-template-columns:1fr 1fr}",
+    ".pr{background:#122333;color:#fff;padding:0 0 28px;display:flex;flex-direction:column}",
+    ".pr img{display:block;width:100%;height:190px;object-fit:cover;object-position:50% 45%}",
+    ".pr .in{padding:28px 36px 0;display:flex;flex-direction:column;gap:16px}",
+    ".pr .eb{color:#F2C79A;font-size:15px}.pr .big{margin:0;font-size:36px;line-height:1.28;font-weight:800;letter-spacing:-.02em;word-break:keep-all}.pr .big span{display:block}",
+    ".pr .ld{margin:0;font-size:16px;line-height:1.6;color:#DCE3EA;word-break:keep-all}",
+    ".facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin:0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.25)}",
+    ".facts dt{font-size:13px;color:#DCE3EA}.facts dd{margin:2px 0 0;font-size:23px;font-weight:800;white-space:nowrap}.facts dd small{display:block;font-size:12px;font-weight:400;color:#DCE3EA}",
+    ".fm{padding:32px 32px 20px;display:flex;flex-direction:column;gap:14px}.fm h3{margin:0;padding-right:44px;font-size:22px;line-height:1.35}",
+    ".fm .ntc{word-break:keep-all}.fm .tel{font-size:15px;color:#122333;font-weight:700;text-underline-offset:3px}.fm .tel:focus-visible{outline:3px solid #9A724E;outline-offset:2px}",
+    ".r .foot button{font-size:14px}.foot .sw{font-weight:700;color:#7A5A3C;text-decoration:underline;text-underline-offset:3px}",
+    "@media (max-width:900px){.card.r{width:560px}.r .two{grid-template-columns:1fr}.pr img{display:none}}",
+    ".m .card.r{width:100%;max-width:560px;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden}",
+    ".m .r .two{overflow:auto;-webkit-overflow-scrolling:touch}.m .r .foot{flex:none;border-top:1px solid #E8E4DE;height:52px}",
+    ".m .pr{padding:0 0 18px}.m .pr .in{padding:22px 20px 0;gap:10px}.m .pr .big{font-size:26px;padding-right:40px}.m .pr .eb{font-size:13px}.m .pr .ld{font-size:14px}.m .facts{padding-top:12px}.m .facts dd{font-size:18px}",
+    ".m .r .x{background:rgba(255,255,255,.92)}.m .fm{padding:18px 20px 16px;gap:10px}.m .fm h3{font-size:18px;padding-right:0}",
+    ".bn{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147482999;display:flex;align-items:center;gap:12px;padding:16px 8px 16px 18px;border-radius:14px;background:#122333;color:#fff;box-shadow:0 12px 32px rgba(10,18,28,.4);animation:rise .24s ease-out}",
+    ".bn .tx{flex:1;min-width:0;word-break:keep-all}.bn b{display:block;font-size:17px;line-height:1.35}.bn .tx span{display:block;margin-top:4px;font-size:14px;color:#DCE3EA}",
+    ".bn button{border:0;cursor:pointer;font-family:inherit}.bn .go{flex:none;height:48px;padding:0 16px;border-radius:10px;background:#F2C79A;color:#122333;font-size:15px;font-weight:800}.bn .bx{flex:none;width:44px;height:44px;padding:0;background:transparent;display:flex;align-items:center;justify-content:center}",
+    ".bn button:focus-visible{outline:3px solid #fff;outline-offset:-3px}",
+    ".chips{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147482999;display:flex;gap:8px}.chips .chip{position:static;padding:0 16px}.chip.rt{background:#F2C79A;color:#122333}",
     ".chip{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:2147482999;height:48px;padding:0 20px;border:0;border-radius:24px;background:#122333;color:#fff;font-size:14px;font-weight:700;font-family:inherit;box-shadow:0 10px 28px rgba(10,18,28,.3);cursor:pointer}",
     "@keyframes fade{from{opacity:0}to{opacity:1}}",
     "@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}",
     "@keyframes up{from{transform:translateY(100%)}to{transform:none}}",
-    "@media (prefers-reduced-motion:reduce){.ov,.card,.m .card{animation:none}}"
+    "@media (prefers-reduced-motion:reduce){.ov,.card,.m .card,.bn{animation:none}}"
   ].join("\n");
 
-  var host, shadow, overlay, chip, lastFocus, prevOverflow;
+  var host, shadow, overlay, chip, banner, lastFocus, prevOverflow;
+  var view = RENT.enabled ? "rent" : "sale";
 
   function ensureHost() {
     if (host && document.body.contains(host)) return;
@@ -251,13 +298,82 @@
         h("p", { className: "ntc", text: CONFIG.notice }),
         h("div", { className: "cta" }, [call, lead, h("span", { className: "cap", text: mobile ? CONFIG.mobileCaption : CONFIG.desktopCaption })])
       ]),
-      h("div", { className: "foot" }, [today, cl])
+      h("div", { className: "foot" }, [today, RENT.enabled ? switcher("rent", RENT.chip) : null, cl])
     ]);
     return card;
   }
 
+  // 임대와 분양조건 화면을 서로 바꾼다.
+  function switcher(to, label) {
+    var b = h("button", { type: "button", className: "sw", text: label });
+    b.addEventListener("click", function () { open("switch", to); });
+    return b;
+  }
+
+  function mountRent(el) {
+    var opt = { compact: true, accent: "#122333" };
+    if (window.Skv1Rent) { window.Skv1Rent.mount(el, opt); return; }
+    var s = document.createElement("script");
+    s.src = baseUrl.replace(/popup\/$/, "lead/") + "skv1-rent.js";
+    s.onload = function () { if (window.Skv1Rent) window.Skv1Rent.mount(el, opt); };
+    document.head.appendChild(s);
+  }
+
+  function buildRent(mobile) {
+    var xBtn = h("button", { className: "x", type: "button", "aria-label": "닫기" }, [icon(CLOSE, 18, "#122333")]);
+    xBtn.addEventListener("click", function () { close("close"); });
+    var today = h("button", { type: "button", text: "오늘 하루 보지 않기" });
+    today.addEventListener("click", function () { setItem("local", KEY_HIDE, String(endOfToday())); close("hide_today"); });
+    var cl = h("button", { type: "button", className: "cl", text: "닫기" });
+    cl.addEventListener("click", function () { close("close"); });
+    var tel = h("a", { className: "tel", href: "tel:" + CONFIG.phoneTel, text: "전화 문의 " + CONFIG.phoneDisplay });
+    tel.addEventListener("click", function () { track("call"); });
+    var photo = null;
+    if (!mobile && baseUrl) {
+      photo = h("img", { src: baseUrl + CONFIG.photo, alt: CONFIG.photoAlt, width: "490", height: "190", decoding: "async" });
+      photo.addEventListener("error", function () { if (photo.parentNode) photo.parentNode.removeChild(photo); });
+    }
+    var slot = h("div", { text: "등록 양식을 불러오고 있습니다." });
+    mountRent(slot);
+    return h("div", { className: "card r", role: "dialog", "aria-modal": "true", "aria-labelledby": "skv1-pp-title", tabindex: "-1" }, [
+      xBtn,
+      h("div", { className: "two" }, [
+        h("div", { className: "pr" }, [photo, h("div", { className: "in" }, [
+          h("span", { className: "eb", text: RENT.eyebrow }),
+          h("h2", { className: "big", id: "skv1-pp-title" }, RENT.title.map(function (t) { return h("span", { text: t + " " }); })),
+          h("p", { className: "ld", text: RENT.lead }),
+          h("dl", { className: "facts" }, RENT.facts.map(function (f) {
+            var dd = h("dd", { text: f.v }); dd.appendChild(h("small", { text: f.n }));
+            return h("div", null, [h("dt", { text: f.k }), dd]);
+          }))
+        ])]),
+        h("div", { className: "fm" }, [h("h3", { text: "임대 고객 문의" }), slot, tel, h("p", { className: "ntc", text: RENT.notice })])
+      ]),
+      h("div", { className: "foot" }, [today, switcher("sale", RENT.saleLink), cl])
+    ]);
+  }
+
+  // 휴대폰: 화면을 덮지 않는 하단 배너만 먼저 띄운다(검색으로 들어온 화면을 가리지 않게). 누르면 큰 화면이 열린다.
+  function showBanner() {
+    if (banner) return;
+    ensureHost();
+    var go = h("button", { type: "button", className: "go", text: RENT.bannerCta });
+    go.addEventListener("click", function () { open("banner", "rent"); });
+    var x = h("button", { type: "button", className: "bx", "aria-label": "배너 닫기" }, [icon(CLOSE, 18, "#FFFFFF")]);
+    x.addEventListener("click", function () { setItem("session", KEY_CLOSED, "1"); removeBanner(); track("banner_close"); showChip(); });
+    banner = h("div", { className: "bn", role: "region", "aria-label": RENT.eyebrow }, [
+      h("div", { className: "tx" }, [h("b", { text: RENT.bannerTitle }), h("span", { text: RENT.bannerText })]), go, x]);
+    if (ON_SITE) banner.style.bottom = "calc(66px + env(safe-area-inset-bottom))";
+    host.__root.appendChild(banner);
+    track("banner_view");
+  }
+  function removeBanner() {
+    if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
+    banner = null;
+  }
+
   function focusables() {
-    return overlay ? overlay.querySelectorAll("a[href],button") : [];
+    return overlay ? Array.prototype.filter.call(overlay.querySelectorAll("a[href],button,select,summary,input:not([tabindex='-1'])"), function (e) { return e.getClientRects().length; }) : [];
   }
   function onKey(e) {
     if (!overlay) return;
@@ -271,13 +387,16 @@
     }
   }
 
-  function open(reason) {
+  function open(reason, to) {
     ensureHost();
-    if (overlay) return;
+    if (overlay && reason !== "switch") return;
+    if (overlay) close("switch");
+    if (to) view = to;
     removeChip();
+    removeBanner();
     var mobile = isMobile();
-    overlay = h("div", { className: "ov" + (mobile ? " m" : "") }, [buildCard(mobile)]);
-    overlay.addEventListener("click", function (e) { if (e.target === overlay) close("close"); });
+    overlay = h("div", { className: "ov" + (mobile ? " m" : "") }, [view === "rent" ? buildRent(mobile) : buildCard(mobile)]);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay && view !== "rent") close("close"); }); // 임대 화면은 입력 중에 실수로 닫히지 않게 한다.
     host.__root.appendChild(overlay);
     lastFocus = document.activeElement;
     prevOverflow = document.documentElement.style.overflow;
@@ -285,7 +404,7 @@
     document.addEventListener("keydown", onKey, true);
     var cardEl = overlay.querySelector(".card");
     try { cardEl && cardEl.focus({ preventScroll: true }); } catch (e) { cardEl && cardEl.focus(); }
-    track(reason === "reopen" ? "reopen" : "view");
+    track(reason);
   }
 
   function close(action) {
@@ -303,6 +422,15 @@
   function showChip() {
     if (!CONFIG.reopenChip || chip) return;
     ensureHost();
+    if (RENT.enabled) {
+      var c1 = h("button", { className: "chip rt", type: "button", text: RENT.chip }), c2 = h("button", { className: "chip", type: "button", text: CONFIG.reopenLabel });
+      c1.addEventListener("click", function () { open("reopen", "rent"); });
+      c2.addEventListener("click", function () { open("reopen", "sale"); });
+      chip = h("div", { className: "chips" }, [c1, c2]);
+      if (isMobile() && ON_SITE) chip.style.bottom = "calc(72px + env(safe-area-inset-bottom))";
+      host.__root.appendChild(chip);
+      return;
+    }
     chip = h("button", { className: "chip", type: "button", text: CONFIG.reopenLabel });
     // SKV-1223-SEO: 청라지식산업센터.site 휴대폰 하단 고정 버튼(전화·상담)을 칩이 가리지 않게 올린다.
     if (isMobile() && ON_SITE) chip.style.bottom = "calc(72px + env(safe-area-inset-bottom))";
@@ -317,6 +445,8 @@
   function start() {
     // v14.0 §3 (2026-10-12): 휴대폰(767px 이하)에서는 자동으로 열지 않는다. 칩만 보이고, 칩을 누르면 기존 팝업을 연다.
     // 타이머·스크롤·터치 리스너를 걸지 않는다. 데스크톱 동작·문구·수치·CONFIG.version은 그대로다.
+    if (isMobile() && RENT.enabled && !getItem("session", KEY_CLOSED)) { window.setTimeout(showBanner, 1500); return; }
+    if (RENT.enabled && getItem("session", KEY_CLOSED)) { showChip(); return; } // 닫은 뒤에는 같은 방문 동안 칩만 보인다.
     if (isMobile()) { if (!hiddenToday() && !isExpired()) showChip(); return; }
     var opened = false;
     function showLater() {
@@ -334,7 +464,7 @@
     window.setTimeout(showLater, 6000);
   }
 
-  window.__skv1Popup.open = function () { open("reopen"); };
+  window.__skv1Popup.open = function (to) { open("reopen", to || "sale"); };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();

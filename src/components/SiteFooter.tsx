@@ -11,7 +11,10 @@ export function SiteFooter({ lead = true }: { lead?: boolean }) {
             <strong>통화가 어려우시면 연락처를 남겨 주세요</strong>
             <span>담당자가 확인한 뒤 연락드립니다.</span>
           </p>
-          <a href="/register">관심고객 등록</a>
+          <div className="lead-band-btns">
+            <a href="/rent-register">임대 사전고객 등록</a>
+            <a href="/register">관심고객 등록</a>
+          </div>
         </div>
       </section>
     ) : null}

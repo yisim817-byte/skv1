@@ -1515,6 +1515,16 @@
   color: #555;
 }
 
+.lead-band-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lead-band-btns a {
+  flex: 1 1 200px;
+}
+
 .lead-band a {
   display: inline-flex;
   align-items: center;

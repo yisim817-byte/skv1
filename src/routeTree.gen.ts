@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RentRegisterRouteImport } from './routes/rent-register'
 import { Route as PagesSplatRouteImport } from './routes/pages/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RentRegisterRoute = RentRegisterRouteImport.update({
+  id: '/rent-register',
+  path: '/rent-register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PagesSplatRoute = PagesSplatRouteImport.update({
   id: '/pages/$',
   path: '/pages/$',
@@ -32,30 +38,34 @@ const PagesSplatRoute = PagesSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/register': typeof RegisterRoute
+  '/rent-register': typeof RentRegisterRoute
   '/pages/$': typeof PagesSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/register': typeof RegisterRoute
+  '/rent-register': typeof RentRegisterRoute
   '/pages/$': typeof PagesSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/register': typeof RegisterRoute
+  '/rent-register': typeof RentRegisterRoute
   '/pages/$': typeof PagesSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/register' | '/pages/$'
+  fullPaths: '/' | '/register' | '/rent-register' | '/pages/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/register' | '/pages/$'
-  id: '__root__' | '/' | '/register' | '/pages/$'
+  to: '/' | '/register' | '/rent-register' | '/pages/$'
+  id: '__root__' | '/' | '/register' | '/rent-register' | '/pages/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   RegisterRoute: typeof RegisterRoute
+  RentRegisterRoute: typeof RentRegisterRoute
   PagesSplatRoute: typeof PagesSplatRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rent-register': {
+      id: '/rent-register'
+      path: '/rent-register'
+      fullPath: '/rent-register'
+      preLoaderRoute: typeof RentRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pages/$': {
       id: '/pages/$'
       path: '/pages/$'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   RegisterRoute: RegisterRoute,
+  RentRegisterRoute: RentRegisterRoute,
   PagesSplatRoute: PagesSplatRoute,
 }
 export const routeTree = rootRouteImport

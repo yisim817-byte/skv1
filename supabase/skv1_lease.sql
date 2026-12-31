@@ -1,4 +1,4 @@
--- 청라 SK V1 임대 사전접수 대장 (2026-12-31). 아직 운영 DB에 적용하지 않았다.
+-- 청라 SK V1 임대 사전접수 대장 (2026-12-31 운영 DB 적용).
 -- 분양 대장(skv1_lead)과 분리한다. 모든 표는 RLS를 켜고 서버(service_role)만 읽고 쓴다.
 -- 순서 기준: 희망 층마다 그 층을 고른 시각(wish.set_at). 조건을 바꿔도 그대로 둔 층의 시각은 유지한다.
 begin;
@@ -6,8 +6,8 @@ begin;
 create table public.skv1_lease_cfg (key text primary key, value text not null, updated_at timestamptz not null default now());
 insert into public.skv1_lease_cfg(key,value) values
   ('stage','prereg'),        -- prereg 사전접수 / priority 우선 안내 / open 일반 공개 / stopped 중지
-  ('respond_days','2'),      -- 제안 뒤 응답 기한(영업일). 추천값, 승인 전
-  ('priority_days','5'),     -- 사전접수 고객 우선 안내 기간(영업일). 추천값, 승인 전
+  ('respond_days','2'),      -- 제안 뒤 응답 기한(영업일)
+  ('priority_days','5'),     -- 사전접수 고객 우선 안내 기간(영업일)
   ('kakao_enabled','true'), ('email_enabled','true');
 
 create table public.skv1_lease (
@@ -192,3 +192,21 @@ do $$ declare t text; f record; begin
   end loop;
 end $$;
 commit;
+
+-- 알림 재시도와 보유 기간 정리(5분마다). 분양용 skv1_lead_retry_kick 과 같은 방식. 로컬 시험에서는 pg_net·pg_cron 이 없어 뺀다.
+/*
+create function public.skv1_lease_retry_kick() returns bigint language plpgsql security definer set search_path to '' as $$
+declare rid bigint;
+begin
+  if not exists(select 1 from public.skv1_lease_msg where status in ('pending','sending') and created_at>now()-interval '7 days')
+     and not exists(select 1 from public.skv1_lease where ip_hash is not null and created_at<now()-interval '1 day')
+     and not exists(select 1 from public.skv1_lease where phone is not null and status<>'contract' and last_submit_at<now()-interval '1 year') then return null; end if;
+  select net.http_post(
+    url := 'https://jzmktahlrwtrtejjflrw.supabase.co/functions/v1/skv1-lease-submit/retry',
+    headers := jsonb_build_object('Content-Type','application/json','x-skv1-secret',(select value from public.skv1_lead_cfg where key='hook_secret')),
+    body := '{}'::jsonb, timeout_milliseconds := 60000) into rid;
+  return rid;
+end $$;
+revoke all on function public.skv1_lease_retry_kick() from public, anon, authenticated;
+select cron.schedule('skv1-lease-retry', '*/5 * * * *', 'select public.skv1_lease_retry_kick()');
+*/

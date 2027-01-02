@@ -18,6 +18,7 @@ import {
   pageImage,
 } from "@/lib/site-data";
 import { LOCATION_FAQ, PAGE_BODY, PAGE_CAPTIONS, PAGE_FAQ, IMAGE_COPY, DIRECT_QA, CROSS_LINK, CAPACITY_QA } from "@/lib/page-body";
+import { CITATION_PARAGRAPHS } from "@/lib/citation-paragraphs";
 import { INFO_VIDEOS } from "@/lib/info-videos";
 import { Img, imgDims } from "./Img";
 import { RelatedPages } from "./RelatedPages";
@@ -100,6 +101,11 @@ export function ContentPage({ slug }: { slug: string }) {
             <p>{PAGE_ANSWERS[page.slug].t}</p>
             <p className="overview-facts-note">자료 기준: {PAGE_ANSWERS[page.slug].basis}</p>
           </section>
+        ) : null}
+        {CITATION_PARAGRAPHS[page.slug] ? (
+          <div className="page-answer page-body-text">
+            <p>{CITATION_PARAGRAPHS[page.slug]}</p>
+          </div>
         ) : null}
         {page.kind === "image" || page.kind === "location" ? (
           <Picture image={page.image} mobile={page.mobile} alt={`청라 SK V1 ${page.title} 안내 이미지`} />

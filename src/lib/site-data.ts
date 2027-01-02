@@ -705,26 +705,27 @@ export const PAGE_MODIFIED_20261006 = new Set([
 
 // R103: 본문(main)을 바꾼 6페이지(홈·overview·location·place·regional·tv)만 2026-11-12. 공용 푸터 로고 alt만 바뀐 페이지는 날짜를 두지 않는다.
 // R59에서 PAGE_LASTMOD로 대체. 값은 운영 sitemap lastmod 그대로. 화면 자료 기준일 문구는 바꾸지 않는다.
+// 2027-01-02: 모든 쪽에 안내 문단을 더함(SEO6-0102).
 export const PAGE_LASTMOD: Record<string, string> = {
-  "": "2026-12-31",
-  "overview.html": "2026-12-27",
-  "location.html": "2026-12-25",
-  "office.html": "2026-12-27",
-  "unit.html": "2026-12-27",
-  "floor.html": "2026-12-27",
-  "floorplan.html": "2026-12-25",
-  "finance.html": "2026-12-31",
-  "benefit.html": "2026-12-25",
-  "amenities.html": "2026-12-27",
-  "drive.html": "2026-12-27",
-  "environment.html": "2026-12-27",
-  "environment_02.html": "2026-12-27",
-  "managesystey.html": "2026-12-27",
-  "media.html": "2026-12-27",
-  "place.html": "2026-12-27",
-  "regional.html": "2026-12-27",
-  "tv.html": "2026-12-25",
-  "tv2.html": "2026-12-27",
+  "": "2027-01-02",
+  "overview.html": "2027-01-02",
+  "location.html": "2027-01-02",
+  "office.html": "2027-01-02",
+  "unit.html": "2027-01-02",
+  "floor.html": "2027-01-02",
+  "floorplan.html": "2027-01-02",
+  "finance.html": "2027-01-02",
+  "benefit.html": "2027-01-02",
+  "amenities.html": "2027-01-02",
+  "drive.html": "2027-01-02",
+  "environment.html": "2027-01-02",
+  "environment_02.html": "2027-01-02",
+  "managesystey.html": "2027-01-02",
+  "media.html": "2027-01-02",
+  "place.html": "2027-01-02",
+  "regional.html": "2027-01-02",
+  "tv.html": "2027-01-02",
+  "tv2.html": "2027-01-02",
 };
 
 // 모든 쪽이 저장소 첫 커밋(2026-09-25)에 함께 들어왔다.
